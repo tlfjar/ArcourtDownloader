@@ -4,21 +4,35 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 6
     groups:
       routine-go:
         applies-to: version-updates
         patterns: ["*"]
+        # Keep browser API, extraction, provider and native I/O changes separate.
+        exclude-patterns:
+          - "github.com/chromedp/chromedp"
+          - "github.com/chromedp/cdproto"
+          - "github.com/giraffesyo/pdf"
+          - "github.com/zendev-sh/goai"
+          - "golang.org/x/sys"
         update-types: [minor, patch]
   - package-ecosystem: gomod
     directory: /desktop
     schedule:
       interval: weekly
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 6
     groups:
       routine-desktop:
         applies-to: version-updates
         patterns: ["*"]
+        # Keep browser API, extraction, provider and native I/O changes separate.
+        exclude-patterns:
+          - "github.com/chromedp/chromedp"
+          - "github.com/chromedp/cdproto"
+          - "github.com/giraffesyo/pdf"
+          - "github.com/zendev-sh/goai"
+          - "golang.org/x/sys"
         update-types: [minor, patch]
   - package-ecosystem: npm
     directory: /desktop/frontend
