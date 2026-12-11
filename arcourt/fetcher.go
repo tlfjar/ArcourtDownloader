@@ -83,6 +83,12 @@ func (f *BrowserFetcher) openCasePage(ctx context.Context, caseNumber string, ti
 	var lastErr error
 	for attempt := 1; attempt <= maxCasePageLoadAttempts; attempt++ {
 		pageCtx, cleanup, err := f.openCasePageOnce(ctx, caseNumber, timeout)
+		if ctx.Err() != nil {
+			if cleanup != nil {
+				cleanup()
+			}
+			return nil, nil, ctx.Err()
+		}
 		if err == nil {
 			return pageCtx, cleanup, nil
 		}
@@ -114,12 +120,12 @@ func (f *BrowserFetcher) openCasePageOnce(ctx context.Context, caseNumber string
 		return nil, nil, err
 	}
 
-	actions := make([]chromedp.Action, 0, 8)
+	actions := make([]chromedp.Action[chromedp.Void], 0, 10)
 	if entryURL != "" && entryURL != caseURL {
 		actions = append(
 			actions,
 			chromedp.Navigate(entryURL),
-			chromedp.WaitReady("body", chromedp.ByQuery),
+			chromedp.WaitReady(chromedp.CSS("body")),
 			chromedp.Sleep(500*time.Millisecond),
 			acceptDisclaimerAction(),
 			chromedp.Sleep(300*time.Millisecond),
@@ -128,13 +134,13 @@ func (f *BrowserFetcher) openCasePageOnce(ctx context.Context, caseNumber string
 	actions = append(
 		actions,
 		chromedp.Navigate(caseURL),
-		chromedp.WaitReady("body", chromedp.ByQuery),
+		chromedp.WaitReady(chromedp.CSS("body")),
 		chromedp.Sleep(1500*time.Millisecond),
 		acceptDisclaimerAction(),
 		chromedp.Sleep(1200*time.Millisecond),
 	)
 
-	if err := chromedp.Run(pageCtx, actions...); err != nil {
+	if err := navigateCasePage(pageCtx, actions...); err != nil {
 		cleanup()
 		return nil, nil, classifyOpenCasePageError(caseNumber, caseURL, err)
 	}
@@ -145,6 +151,33 @@ func (f *BrowserFetcher) openCasePageOnce(ctx context.Context, caseNumber string
 	}
 
 	return pageCtx, cleanup, nil
+}
+
+// A navigation may have received its command reply and still be waiting
+// for load events when the tab disappears. Detached closes after queued
+// events have been handled. Stop that wait without canceling the caller.
+func navigateCasePage(ctx context.Context, actions ...chromedp.Action[chromedp.Void]) error {
+	detached, err := chromedp.Detached(ctx)
+	if err != nil {
+		return err
+	}
+	nav, cancel := context.WithCancelCause(ctx)
+	defer cancel(nil)
+	go func() {
+		select {
+		case <-detached:
+			cancel(chromedp.ErrTargetDetached)
+		case <-nav.Done():
+		}
+	}()
+	err = chromedp.Do(nav, actions...)
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	if errors.Is(context.Cause(nav), chromedp.ErrTargetDetached) {
+		return chromedp.ErrTargetDetached
+	}
+	return err
 }
 
 func caseAppEntryURL(caseURL string) string {
@@ -171,11 +204,12 @@ func caseAppEntryURL(caseURL string) string {
 	return parsed.String()
 }
 
-func acceptDisclaimerAction() chromedp.Action {
-	return chromedp.ActionFunc(func(ctx context.Context) error {
-		var clicked bool
-		_ = chromedp.Evaluate(disclaimerClickJS, &clicked).Do(ctx)
-		return nil
+func acceptDisclaimerAction() chromedp.Action[chromedp.Void] {
+	return chromedp.Func(func(ctx context.Context, target *chromedp.Target) error {
+		// No disclaimer is a normal false result. A failed evaluation must
+		// stop the sequence, particularly when the target has detached.
+		_, err := chromedp.Evaluate[bool](disclaimerClickJS)(ctx, target)
+		return err
 	})
 }
 
@@ -183,7 +217,8 @@ func shouldRetryCasePageLoad(err error) bool {
 	if err == nil {
 		return false
 	}
-	if errors.Is(err, context.Canceled) || errors.Is(err, ErrCaseNumberMismatch) {
+	if errors.Is(err, context.Canceled) || errors.Is(err, chromedp.ErrTargetDetached) ||
+		errors.Is(err, ErrCaseAccessDenied) || errors.Is(err, ErrCaseNumberMismatch) {
 		return false
 	}
 	if errors.Is(err, ErrBackendUnavailable) {
@@ -221,8 +256,10 @@ func classifyOpenCasePageError(caseNumber, caseURL string, err error) error {
 
 	msg := strings.ToLower(err.Error())
 	switch {
+	case errors.Is(err, chromedp.ErrTargetDetached):
+		return err
 	case errors.Is(err, context.DeadlineExceeded):
-		return fmt.Errorf("%w: timed out while loading case %q from %s", ErrBackendUnavailable, caseNumber, host)
+		return fmt.Errorf("%w: timed out while loading case %q from %s: %w", ErrBackendUnavailable, caseNumber, host, context.DeadlineExceeded)
 	case errors.Is(err, context.Canceled):
 		return err
 	case strings.Contains(msg, "net::err_") || strings.Contains(msg, "dial tcp") || strings.Contains(msg, "lookup ") || strings.Contains(msg, "connection refused") || strings.Contains(msg, "connection reset") || strings.Contains(msg, "tls"):
@@ -238,7 +275,7 @@ func waitForCasePageReady(ctx context.Context, caseNumber string) error {
 
 	var last casePageState
 	for {
-		if err := acceptDisclaimerAction().Do(ctx); err != nil {
+		if err := chromedp.Do(ctx, acceptDisclaimerAction()); err != nil {
 			return err
 		}
 
@@ -273,11 +310,7 @@ func waitForCasePageReady(ctx context.Context, caseNumber string) error {
 }
 
 func readCasePageState(ctx context.Context) (casePageState, error) {
-	var state casePageState
-	if err := chromedp.Run(ctx, chromedp.Evaluate(inspectCasePageStateJS, &state)); err != nil {
-		return casePageState{}, err
-	}
-	return state, nil
+	return chromedp.Run(ctx, chromedp.Evaluate[casePageState](inspectCasePageStateJS))
 }
 
 func buildCaseLoadError(caseNumber string, state casePageState) error {

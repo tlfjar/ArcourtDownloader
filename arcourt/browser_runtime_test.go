@@ -90,7 +90,7 @@ func TestBrowserSessionCleanup(t *testing.T) {
 							t.Errorf("diagnostic missing %q: %v", want, err)
 						}
 					}
-					if strings.Contains(err.Error(), "SECRET") || strings.Contains(err.Error(), profile) {
+					if errors.Unwrap(err) != nil || strings.Contains(err.Error(), "SECRET") || strings.Contains(err.Error(), profile) {
 						t.Fatal("sensitive startup diagnostics")
 					}
 				}
@@ -258,14 +258,14 @@ func TestBrowserAllocatorFlags(t *testing.T) {
 			defer stopBrowser()
 			// The executable deliberately does not exist: inspect the actual command
 			// construction without launching a browser or relying on its installation.
-			if err := chromedp.Run(ctx); err == nil {
+			if err := chromedp.Do(ctx); err == nil || errors.Is(err, chromedp.ErrNoDialer) {
 				t.Fatal("expected missing executable")
 			}
 			flags := make(map[string]bool)
 			for _, arg := range args {
 				flags[arg] = true
 			}
-			if flags["--headless"] != headless || !flags["--user-data-dir="+profile] || !flags["--remote-debugging-port=0"] {
+			if flags["--headless"] != headless || !flags["--user-data-dir="+profile] || !flags["--remote-debugging-port=0"] || !flags["--remote-debugging-address=127.0.0.1"] || flags["--remote-debugging-pipe"] {
 				t.Fatalf("incorrect launch arguments: %v", args)
 			}
 			for _, unsafe := range []string{"--no-sandbox", "--ignore-certificate-errors", "--disable-web-security"} {
@@ -297,5 +297,65 @@ func TestEdgeCompatibilityLayerScope(t *testing.T) {
 	t.Setenv("__COMPAT_LAYER", "")
 	if edgeNeedsCompatLayerClear(`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`) {
 		t.Fatal("no compatibility layer needs to be cleared")
+	}
+}
+
+func TestBrowserCancellationPrecedence(t *testing.T) {
+	for _, failure := range []error{chromedp.ErrTargetDetached, context.DeadlineExceeded, ErrBackendUnavailable, nil} {
+		ctx, cancel := context.WithCancel(t.Context())
+		f := fakeBrowserFetcher(t, nil)
+		f.loadCase = func(context.Context, string) (caseDiscovery, error) {
+			cancel()
+			return caseDiscovery{}, failure
+		}
+		if _, err := f.PreviewCaseDocuments(ctx, "60CV-2026-1"); !errors.Is(err, context.Canceled) {
+			t.Fatalf("cancellation masked by %v: %v", failure, err)
+		}
+	}
+	for _, terminal := range []error{chromedp.ErrTargetDetached, context.Canceled, ErrCaseAccessDenied, ErrCaseNumberMismatch} {
+		if shouldRetryCasePageLoad(errors.Join(ErrBackendUnavailable, terminal)) {
+			t.Fatalf("terminal failure retried: %v", terminal)
+		}
+	}
+}
+
+func TestBrowserCloseWaitsForOperation(t *testing.T) {
+	f := fakeBrowserFetcher(t, nil)
+	entered := make(chan struct{})
+	canceled := make(chan struct{})
+	finish := make(chan struct{})
+	f.loadCase = func(ctx context.Context, _ string) (caseDiscovery, error) {
+		close(entered)
+		<-ctx.Done()
+		close(canceled)
+		<-finish
+		return caseDiscovery{}, chromedp.ErrTargetDetached
+	}
+	result := make(chan error, 1)
+	go func() {
+		_, err := f.PreviewCaseDocuments(t.Context(), "60CV-2026-1")
+		result <- err
+	}()
+	<-entered
+	closed := make(chan error, 1)
+	go func() { closed <- f.Close() }()
+	select {
+	case <-canceled:
+	case <-time.After(5 * time.Second):
+		close(finish)
+		t.Fatal("active operation was not canceled")
+	}
+	select {
+	case <-closed:
+		close(finish)
+		t.Fatal("Close returned before operation finished")
+	default:
+	}
+	close(finish)
+	if err := <-result; !errors.Is(err, context.Canceled) {
+		t.Fatalf("shutdown error: %v", err)
+	}
+	if err := <-closed; err != nil {
+		t.Fatal(err)
 	}
 }

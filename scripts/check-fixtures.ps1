@@ -12,7 +12,7 @@ try {
     $env:ARCOURT_BROWSER_SMOKE = '1'
     $env:ARCOURT_DOM_FIXTURES = '1'
     $env:ARCOURT_CLI_FIXTURES = '1'
-    Invoke-Native go @('test', './arcourt', '-run', '^Test(BrowserSmoke|DocketDOMFixtures)$', '-v', '-count=1', '-timeout=180s')
+    Invoke-Native go @('test', './arcourt', '-run', '^Test(BrowserSmoke|BrowserInterruptions|DocketDOMFixtures)$', '-v', '-count=1', '-timeout=180s')
     Invoke-Native go @('test', './cmd/arcourt-download', '-run', '^TestCLIBrowserFixtures$', '-v', '-count=1', '-timeout=180s')
     if ($Desktop) {
         if ($env:OS -ne 'Windows_NT') { throw 'Desktop smoke requires an interactive Windows session.' }

@@ -96,11 +96,15 @@ CI separately runs `go test -race ./... -count=1 -timeout=180s` in the root and
 .\scripts\check-fixtures.ps1
 ```
 
-This opts into `TestBrowserSmoke`, `TestDocketDOMFixtures`, and
+This opts into `TestBrowserSmoke`, `TestBrowserInterruptions`,
+`TestDocketDOMFixtures`, and
 `TestCLIBrowserFixtures` against local synthetic servers. It checks isolated
 browser/profile ownership and cleanup, DOM extraction, real CLI PDF/manifest
 output, hashes, repeat skips, and incomplete selection behavior, including paths
-with spaces. Edge or Chrome must be installed. The optional
+with spaces. The interruption tests use a pending browser promise and an
+unfinished loopback resource as synchronization points. They verify target
+event order, completion after detach, interrupted navigation, termination,
+caller cancellation, shutdown and profile cleanup. Edge or Chrome must be installed. The optional
 `ARCOURT_BROWSER_EXECUTABLE` test variable selects an installed executable; it is
 not a CLI configuration option. Test transport hooks map validated destinations
 to loopback without adding a production localhost exception.

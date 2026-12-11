@@ -38,6 +38,10 @@ func (f *BrowserFetcher) discover(ctx context.Context, caseNumber string) (caseD
 		}
 	}
 	d, err := load(ctx, normalizeCaseNumber(caseNumber))
+	// A simultaneous browser exit or detach must not mask caller cancellation.
+	if ctx.Err() != nil {
+		return caseDiscovery{}, ctx.Err()
+	}
 	if err != nil {
 		return caseDiscovery{}, err
 	}
@@ -60,17 +64,28 @@ func (f *BrowserFetcher) readCaseDOM(ctx context.Context, caseNumber string) (ca
 		return caseDiscovery{}, err
 	}
 	defer cleanup()
-	var d caseDiscovery
-	err = chromedp.Run(pageCtx,
-		chromedp.Evaluate(extractCaseInfoJS, &d.Info),
-		chromedp.Evaluate(extractDocketRowsJS, &d.Rows),
-		chromedp.Evaluate(inspectDocketCoverageJS, &d.Coverage),
-	)
+	d, err := extractCaseDOM(pageCtx)
 	if err != nil {
 		return caseDiscovery{}, fmt.Errorf("extract case docket: %w", err)
 	}
 	d.Coverage.Limitations = []string{"Only currently rendered document links are discovered; pagination, lazy loading, and virtualized rows are not traversed. Whole-docket completeness and document total are unknown."}
 	return d, nil
+}
+
+func extractCaseDOM(ctx context.Context) (caseDiscovery, error) {
+	info, err := chromedp.Run(ctx, chromedp.Evaluate[CaseInfo](extractCaseInfoJS))
+	if err != nil {
+		return caseDiscovery{}, err
+	}
+	rows, err := chromedp.Run(ctx, chromedp.Evaluate[[]linkRow](extractDocketRowsJS))
+	if err != nil {
+		return caseDiscovery{}, err
+	}
+	coverage, err := chromedp.Run(ctx, chromedp.Evaluate[DiscoveryCoverage](inspectDocketCoverageJS))
+	if err != nil {
+		return caseDiscovery{}, err
+	}
+	return caseDiscovery{Info: info, Rows: rows, Coverage: coverage}, nil
 }
 
 func entryFromRow(row linkRow) DocketEntry {

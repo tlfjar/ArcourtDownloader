@@ -62,9 +62,15 @@ func TestBrowserSmoke(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer cleanup()
-	var commandLine string
-	if err := chromedp.Run(ctx, chromedp.Navigate("chrome://version/"), chromedp.Text("#command_line", &commandLine, chromedp.ByQuery)); err != nil {
+	if err := chromedp.Do(ctx, chromedp.Navigate("chrome://version/")); err != nil {
 		t.Fatal(err)
+	}
+	commandLine, err := chromedp.Run(ctx, chromedp.Text(chromedp.CSS("#command_line")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(commandLine, "--remote-debugging-address=127.0.0.1") || !strings.Contains(commandLine, "--remote-debugging-port=0") || strings.Contains(commandLine, "--remote-debugging-pipe") {
+		t.Fatal("expected isolated loopback WebSocket transport")
 	}
 	if strings.Contains(commandLine, "--no-sandbox") || strings.Contains(commandLine, "--ignore-certificate-errors") || !strings.Contains(commandLine, "--headless") || !strings.Contains(commandLine, profiles[1]) {
 		t.Fatal("actual browser flags did not preserve headless, isolated profile, sandbox, and TLS configuration")
@@ -72,7 +78,7 @@ func TestBrowserSmoke(t *testing.T) {
 	// An untrusted TLS fixture must fail navigation.
 	tlsServer := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "untrusted") }))
 	defer tlsServer.Close()
-	if err := chromedp.Run(ctx, chromedp.Navigate(tlsServer.URL)); err == nil || !strings.Contains(err.Error(), "ERR_CERT_AUTHORITY_INVALID") {
+	if err := chromedp.Do(ctx, chromedp.Navigate(tlsServer.URL)); err == nil || !strings.Contains(err.Error(), "ERR_CERT_AUTHORITY_INVALID") {
 		t.Fatalf("expected TLS rejection, got %v", err)
 	}
 	if profiles[0] == profiles[1] {

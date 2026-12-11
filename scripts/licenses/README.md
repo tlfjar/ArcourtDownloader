@@ -36,6 +36,11 @@ local root-module replacement is checked and uses the same stamped source
 commit, not the placeholder `v0.0.0`. `golang.org/x/sys` is v0.44.0 in the CLI
 and v0.49.0 in the GUI; both versions remain in notices and SPDX.
 
+- chromedp v0.23.1 includes its own remote WebSocket client. Neither the
+  gobwas modules nor chromedp/sysutil remain. cdproto v0.160.1 selects the
+  standard JSON v2 implementation on Go 1.27. The experimental JSON module
+  remains in the portable module graph for older compilers only. Both PE
+  inventories include coder/websocket v1.8.15 through GoAI v0.11.0.
 - The application npm lockfile contains no third-party dependencies. The four
   local frontend files are 0BSD, checked against source and bytes embedded in
   the GUI. A clean `dist` prevents stale files from entering `go:embed all:`.

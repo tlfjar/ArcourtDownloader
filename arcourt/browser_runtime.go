@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/chromedp/chromedp"
+	"github.com/chromedp/chromedp/remote"
 )
 
 // ErrBrowserFetcherClosed is returned after application shutdown begins.
@@ -82,6 +83,16 @@ func (f *BrowserFetcher) startupError(stage string, timeout time.Duration, attem
 	attemptSummary := ""
 	if stage == "launch" {
 		attemptSummary = fmt.Sprintf(", attempts=%d", attempts)
+	}
+	// Browser output can include the profile path, cookies and DevTools URL.
+	// Do not expose the original diagnostic through errors.Unwrap either.
+	switch {
+	case errors.Is(cause, context.Canceled):
+		cause = context.Canceled
+	case errors.Is(cause, context.DeadlineExceeded):
+		cause = context.DeadlineExceeded
+	default:
+		cause = nil
 	}
 	return &browserStartupError{
 		message: fmt.Sprintf("browser %s failed: %s (%q, source=%s, headless=%t, timeout=%s%s, sandbox=enabled, TLS=verified, profile=isolated temporary); %s",
@@ -212,6 +223,9 @@ func browserAllocatorOptions(info BrowserInfo, headless bool, profile string) []
 		chromedp.NoDefaultBrowserCheck,
 		chromedp.Flag("headless", headless),
 		chromedp.Flag("no-sandbox", false),
+		// The explicit loopback flags require a dialer. Pipe mode is a
+		// separate transport and must not be selected implicitly.
+		remote.WebSocket,
 		chromedp.Flag("remote-debugging-address", "127.0.0.1"),
 		chromedp.Flag("remote-debugging-port", "0"),
 	}
@@ -238,6 +252,6 @@ func launchChromedp(ctx context.Context, info BrowserInfo, headless bool, profil
 	}
 	// Separate process startup from navigation to keep startup diagnostics free
 	// of court URLs, cookies, and page data.
-	err := chromedp.Run(browserCtx)
+	err := chromedp.Do(browserCtx)
 	return browserCtx, stop, err
 }
