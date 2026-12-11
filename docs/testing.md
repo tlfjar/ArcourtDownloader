@@ -12,15 +12,18 @@ acknowledgement, an intentionally supplied key, and enforced finite limits.
 
 ## Tooling and module layout
 
-The checked-in workflow pins Go 1.26.11 and Node 24.12.0; the desktop uses Wails
+The checked-in workflow pins Go 1.27.5 and Node 24.12.0; the desktop uses Wails
 v2.16.0. Use PowerShell 5.1 or 7 on Windows 11 x64, with Go, Node and npm on PATH.
-Modules require Go 1.26+ and the frontend requires Node 24+. Initial tool/module
+The module minimum is Go 1.26.0. CI and packaging use the exact reviewed
+patch above. Put that compiler first on PATH, set `$env:GOTOOLCHAIN='local'`
+and `$env:GOWORK='off'`, and check `go version` before running the suite.
+The frontend requires Node 24+. Initial tool/module
 downloads require internet access. Browserless core/controller checks also run on
 Linux in CI using PowerShell 7. Windows GUI support requires WebView2, with Edge
 or Chrome separately installed for browser automation.
 
 Release/local packaging and asset verification require PowerShell 7.4+ and the
-reviewed Go 1.26.11 toolchain. After `scripts/package-windows.ps1`, run
+reviewed Go 1.27.5 toolchain. After `scripts/package-windows.ps1`, run
 `scripts/test-release-packaging.ps1 -AssetsPath <printed-directory>` for archive
 mutation and release rejection checks. These use isolated temporary assets and
 a temporary Git repository; they do not create tags in this repository or sign
@@ -136,7 +139,7 @@ court requests, human GUI walkthroughs, or release publication.
 CI also runs pinned govulncheck for each Go module's Windows packages, workflow
 policy/rejection rehearsals, actionlint, and dependency review on public PRs.
 The desktop/local-package job runs the archive mutation tests. Reproduce the
-additional source checks with PowerShell 7.4+ and Go 1.26.11:
+additional source checks with PowerShell 7.4+ and Go 1.27.5:
 
 ```powershell
 .\scripts\check-vulnerabilities.ps1 -Module root

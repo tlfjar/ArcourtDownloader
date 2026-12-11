@@ -25,5 +25,5 @@ try {
     }
 } finally {
     Pop-Location
-    foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $saved[$name], 'Process') }
+    Restore-ProcessEnvironment $saved
 }

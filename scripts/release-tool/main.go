@@ -18,6 +18,7 @@ import (
 	"runtime/debug"
 	"sort"
 	"strings"
+	"unicode"
 )
 
 const project = "github.com/tlfjar/ArcourtDownloader"
@@ -100,6 +101,9 @@ func inspect(path, role, version, commit, release string) binary {
 	}
 	i, e := buildinfo.ReadFile(path)
 	must(e)
+	if i.GoVersion != runtime.Version() {
+		panic("Binary/toolchain mismatch")
+	}
 	out.GoVersion = i.GoVersion
 	out.Modules = i.Deps
 	expected := project + "/cmd/arcourt-download"
@@ -194,6 +198,12 @@ func main() {
 		}
 	}
 	noticeText := strings.TrimRight(notices.String(), "\n") + "\n"
+	if _, ok := byKey["Go standard library@"+runtime.Version()]; !ok {
+		panic("Unreviewed Go toolchain: " + runtime.Version())
+	}
+	if _, ok := byKey["Unicode data@"+unicode.Version]; !ok {
+		panic("Unreviewed Unicode version: " + unicode.Version)
+	}
 	if *mode == "notices" {
 		for _, role := range []string{"cli", "gui"} {
 			for _, p := range graph(*repo, role) {
@@ -292,9 +302,6 @@ func main() {
 		}
 		path := filepath.Join(*bins, name)
 		bin := inspect(path, role, *version, *commit, *release)
-		if bin.GoVersion != runtime.Version() {
-			panic("Binary/toolchain mismatch")
-		}
 		pid := id(name)
 		relationships = append(relationships, object{"spdxElementId": pid, "relationshipType": "DEPENDS_ON", "relatedSpdxElement": coreID})
 		fid := id("file:" + name)

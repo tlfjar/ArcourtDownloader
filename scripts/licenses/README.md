@@ -5,7 +5,7 @@ It preserves upstream text, its normalized UTF-8 SHA-256, the source-relative
 filename and the Go module content checksum. `THIRD_PARTY_NOTICES.txt` is its
 deterministic rendering. The standard-library-only generator is
 `scripts/release-tool` version `arcourt-release-tool-1`; there is no floating
-generator download. Go **1.26.11** is required until its license inventory is
+generator download. Go **1.27.5** is required until its license inventory is
 reviewed again. Packaging requires PowerShell **7.4+** and Node **24+**.
 
 Run `./scripts/generate-notices.ps1` to render notices, or add `-Check` to check
@@ -34,7 +34,7 @@ actual PE files. The GUI tags must be exactly
 `desktop,wv2runtime.error,production`; CLI tags must be empty. The desktop's
 local root-module replacement is checked and uses the same stamped source
 commit, not the placeholder `v0.0.0`. `golang.org/x/sys` is v0.44.0 in the CLI
-and v0.46.0 in the GUI; both versions remain in notices and SPDX.
+and v0.49.0 in the GUI; both versions remain in notices and SPDX.
 
 - The application npm lockfile contains no third-party dependencies. The four
   local frontend files are 0BSD, checked against source and bytes embedded in
@@ -64,10 +64,10 @@ and v0.46.0 in the GUI; both versions remain in notices and SPDX.
   SunPro math notices, and the source's Cephes and public-domain Rijndael grants
   (the latter two use SPDX LicenseRef entries with their full extracted text).
   These are source-component notices; individual unused functions may be removed
-  by the linker. Unicode
-  15.0.0 data in Go, x/text and uniseg is covered by the Unicode notice fetched
-  from https://www.unicode.org/license.txt on 2026-10-02 and pinned in the catalog.
-  Go 1.26 selects x/text's 15.0.0 tables; the Go 1.27-only 17.0.0 files do not ship.
+  by the linker. Go 1.27.5 and x/text select Unicode 17.0.0
+  (including the build-tagged norm and cases tables). Only the GUI also
+  includes uniseg's Unicode 15.0.0 data. Both use the same Unicode V3 notice
+  checked against https://www.unicode.org/license.txt on 2026-12-11.
 - `desktop/tools/icon` creates original artwork; Windows manifest/version
   resources are project assets. No external font/image/icon library is embedded.
 

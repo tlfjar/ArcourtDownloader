@@ -9,7 +9,7 @@ Push-Location $repo
 try {
     $env:GOWORK = 'off'
     $env:GOFLAGS = '-mod=readonly'
-    foreach ($name in $names | Where-Object { $_ -like 'ARCOURT_*' }) { [Environment]::SetEnvironmentVariable($name, $null, 'Process') }
+    foreach ($name in $names | Where-Object { $_ -like 'ARCOURT_*' }) { [Environment]::SetEnvironmentVariable($name, [NullString]::Value, 'Process') }
     Invoke-Native go @('mod', 'verify')
     $testArgs = @('test', './...', '-count=1', '-timeout=180s')
     if ($Race) { $testArgs += '-race' }
@@ -42,5 +42,5 @@ try {
     }
 } finally {
     Pop-Location
-    foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $saved[$name], 'Process') }
+    Restore-ProcessEnvironment $saved
 }

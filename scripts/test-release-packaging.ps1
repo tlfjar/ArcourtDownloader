@@ -77,12 +77,14 @@ Write-Checksums $unpacked @($script:PayloadNames | Where-Object { $_ -ne 'FILE_S
 Reject 'sbom-rehashed' { Assert-Payload $unpacked $identity } 'SBOM does not describe'
 Write-Utf8 $sbomPath $sbomOriginal
 $badIdentity = $identity | ConvertTo-Json | ConvertFrom-Json; $badIdentity.commit = '0000000000000000000000000000000000000000'
+$previousToolchain = $env:GOTOOLCHAIN
 Push-Location $sourceRepo
 try {
+    $env:GOTOOLCHAIN = Get-ReviewedGoToolchain
     $result = & go run ./scripts/release-tool -mode inspect -binaries $unpacked -version development -commit $badIdentity.commit 2>&1
     if ($LASTEXITCODE -eq 0 -or ($result -join "`n") -notmatch 'Wrong version/commit') { throw 'Binary identity mismatch was not rejected.' }
     Write-Host 'PASS rejection: actual binary wrong commit'
-} finally { Pop-Location }
+} finally { Pop-Location; $env:GOTOOLCHAIN = $previousToolchain }
 
 # Test the official invocation using an isolated clean tagged repository.
 # No tags, policy edits or commits are made in the working repository.
@@ -121,8 +123,10 @@ $evidenceRoot = Join-Path $testRoot 'bad-evidence'
 New-Item -ItemType Directory -Path (Join-Path $evidenceRoot 'scripts/licenses') -Force | Out-Null
 $catalogPath = Join-Path $evidenceRoot 'scripts/licenses/catalog.json'
 Copy-Item -LiteralPath (Join-Path $sourceRepo 'scripts/licenses/catalog.json') -Destination $catalogPath
+$previousToolchain = $env:GOTOOLCHAIN
 Push-Location $sourceRepo
 try {
+    $env:GOTOOLCHAIN = Get-ReviewedGoToolchain
     $result = & go run ./scripts/release-tool -repo $evidenceRoot -binaries $inputs -out (Join-Path $testRoot 'bad-sbom.json') 2>&1
     if ($LASTEXITCODE -eq 0 -or ($result -join "`n") -notmatch 'THIRD_PARTY_NOTICES.txt') { throw 'Missing source notices were not rejected.' }
     Write-Host 'PASS rejection: missing source notices'
@@ -132,7 +136,7 @@ try {
     $result = & go run ./scripts/release-tool -mode notices -repo $evidenceRoot -out (Join-Path $testRoot 'bad-notices.txt') 2>&1
     if ($LASTEXITCODE -eq 0 -or ($result -join "`n") -notmatch 'Unreviewed license') { throw 'Unknown license was not rejected.' }
     Write-Host 'PASS rejection: unknown license'
-} finally { Pop-Location }
+} finally { Pop-Location; $env:GOTOOLCHAIN = $previousToolchain }
 Write-Host "Unsigned release rejection checks passed. Evidence retained at $testRoot."
 # Expected native failures above must not become the caller's process exit status.
 exit 0
