@@ -30,9 +30,13 @@ type component struct {
 	Name, Version, License, Source, Sum string
 	Materials                           []material
 }
+type embedded struct {
+	SHA256 string
+	Roles  []string
+}
 type catalog struct {
 	Components []component
-	Embeds     map[string]string
+	Embeds     map[string]embedded
 }
 type pkg struct {
 	ImportPath, Dir string
@@ -117,7 +121,7 @@ func inspect(path, role, version, commit, release string) binary {
 	for _, s := range i.Settings {
 		settings[s.Key] = s.Value
 	}
-	for k, v := range map[string]string{"GOOS": "windows", "GOARCH": "amd64", "CGO_ENABLED": "0", "-trimpath": "true", "-buildmode": "exe"} {
+	for k, v := range map[string]string{"GOOS": "windows", "GOARCH": "amd64", "CGO_ENABLED": "0", "-trimpath": "true", "-buildmode": "exe", "-compiler": "gc", "GOAMD64": "v1", "DefaultGODEBUG": "x509sslcertoverrideplatform=0"} {
 		if settings[k] != v {
 			panic("Unapproved build setting: " + k)
 		}
@@ -180,7 +184,7 @@ func main() {
 		}
 		for _, token := range strings.Fields(c.License) {
 			switch token {
-			case "AND", "OR", "MIT", "ISC", "Unlicense", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "Unicode-3.0", "SunPro", "LicenseRef-Cephes", "LicenseRef-Rijndael":
+			case "AND", "OR", "MIT", "ISC", "Unlicense", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "Unicode-3.0", "SunPro", "LicenseRef-Cephes", "LicenseRef-Rijndael", "LicenseRef-Adobe-Core14":
 			default:
 				panic("Unreviewed license expression: " + key)
 			}
@@ -260,7 +264,7 @@ func main() {
 		}
 	}
 	graphs := map[string][]pkg{}
-	embeds := map[string]string{}
+	embeds := map[string]embedded{}
 	for _, role := range []string{"cli", "gui"} {
 		graphs[role] = graph(*repo, role)
 		name := "arcourt-download.exe"
@@ -275,7 +279,15 @@ func main() {
 				}
 				content := read(filepath.Join(p.Dir, f))
 				if bytes.Contains(executable, content) {
-					embeds[p.ImportPath+"/"+f] = hash(content)
+					key := p.ImportPath + "/" + f
+					e := embeds[key]
+					digest := hash(content)
+					if e.SHA256 != "" && e.SHA256 != digest {
+						panic("Conflicting embedded bytes: " + key)
+					}
+					e.SHA256 = digest
+					e.Roles = append(e.Roles, role)
+					embeds[key] = e
 				}
 			}
 		}
@@ -388,14 +400,41 @@ func main() {
 	sort.Strings(keys)
 	for _, k := range keys {
 		eid := id(k)
-		files = append(files, object{"SPDXID": eid, "fileName": "./embedded/" + k, "checksums": []object{{"algorithm": "SHA256", "checksumValue": embeds[k]}}, "licenseConcluded": "MIT", "copyrightText": "See THIRD_PARTY_NOTICES.txt"})
-		relationships = append(relationships, object{"spdxElementId": id("ArcourtDownloader.exe"), "relationshipType": "CONTAINS", "relatedSpdxElement": eid})
+		var license string
+		switch {
+		case strings.HasPrefix(k, "github.com/giraffesyo/pdf/internal/cjk/data/"):
+			license = "BSD-3-Clause"
+		case strings.HasPrefix(k, "github.com/wailsapp/wails/v2/"), strings.HasPrefix(k, "git.sr.ht/~jackmordaunt/go-toast/v2/"):
+			license = "MIT"
+		default:
+			panic("Unreviewed embedded asset license: " + k)
+		}
+		files = append(files, object{"SPDXID": eid, "fileName": "./embedded/" + k, "checksums": []object{{"algorithm": "SHA256", "checksumValue": embeds[k].SHA256}}, "licenseConcluded": license, "copyrightText": "See THIRD_PARTY_NOTICES.txt"})
+		for _, role := range embeds[k].Roles {
+			name := "arcourt-download.exe"
+			if role == "gui" {
+				name = "ArcourtDownloader.exe"
+			}
+			relationships = append(relationships, object{"spdxElementId": id(name), "relationshipType": "CONTAINS", "relatedSpdxElement": eid})
+		}
 	}
 	// Fixed timestamp and a namespace derived from content keep evidence reproducible.
 	seed, _ := json.Marshal(object{"packages": packages, "files": files, "commit": *commit, "version": *version})
 	doc := object{"spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0", "SPDXID": "SPDXRef-DOCUMENT", "name": "ArcourtDownloader-" + *version + "-windows-amd64", "documentNamespace": "https://spdx.org/spdxdocs/ArcourtDownloader-" + hash(seed), "creationInfo": object{"created": "2026-01-01T00:00:00Z", "creators": []string{"Tool: " + generator}, "comment": "Reproducible metadata epoch; not a build/signing timestamp. Generator source is pinned by the source commit."}, "packages": packages, "files": files, "relationships": relationships}
 	var extracted []object
 	for _, c := range cat.Components {
+		if c.Name == "github.com/giraffesyo/pdf" {
+			var terms string
+			for _, m := range c.Materials {
+				if m.Path == "internal/stdfont/MustRead.html" {
+					terms = m.Text
+				}
+			}
+			if terms == "" {
+				panic("Missing Adobe Core 14 terms")
+			}
+			extracted = append(extracted, object{"licenseId": "LicenseRef-Adobe-Core14", "extractedText": terms, "seeAlsos": []string{c.Source + "/internal/stdfont/MustRead.html"}})
+		}
 		if c.Name == "Go standard library" {
 			for _, m := range c.Materials {
 				licenseID := ""

@@ -1,6 +1,6 @@
 module github.com/tlfjar/ArcourtDownloader/desktop
 
-go 1.26.0
+go 1.27.3
 
 require (
 	github.com/tlfjar/ArcourtDownloader v0.0.0
@@ -14,7 +14,7 @@ require (
 	github.com/chromedp/cdproto v0.160.1 // indirect
 	github.com/chromedp/chromedp v0.23.1 // indirect
 	github.com/coder/websocket v1.8.15 // indirect
-	github.com/giraffesyo/pdf v0.7.0 // indirect
+	github.com/giraffesyo/pdf v0.10.0 // indirect
 	github.com/go-json-experiment/json v0.0.0-20260214004413-d219187c3433 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
 	github.com/godbus/dbus/v5 v5.1.0 // indirect
@@ -45,3 +45,5 @@ require (
 )
 
 replace github.com/tlfjar/ArcourtDownloader => ..
+
+godebug x509sslcertoverrideplatform=0

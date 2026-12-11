@@ -41,6 +41,13 @@ commit, not the placeholder `v0.0.0`. The CLI and GUI both use
   standard JSON v2 implementation on Go 1.27. The experimental JSON module
   remains in the portable module graph for older compilers only. Both PE
   inventories include coder/websocket v1.8.15 through GoAI v0.11.0.
+- PDF v0.10.0 ships under Apache-2.0. Preserve the glyph list header
+  and Adobe license, the CJK cmap-resources notice, the Core 14 AFM
+  modification and attribution notice and the complete MustRead.html terms.
+  Both binaries contain the same five CJK data files. The catalog checks
+  hashes and binary membership separately for each embedded file. SPDX
+  links both executables to each shared file under BSD-3-Clause and includes
+  the AFM terms as LicenseRef-Adobe-Core14.
 - The application npm lockfile contains no third-party dependencies. The four
   local frontend files are 0BSD, checked against source and bytes embedded in
   the GUI. A clean `dist` prevents stale files from entering `go:embed all:`.

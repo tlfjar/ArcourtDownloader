@@ -79,11 +79,14 @@ func ExtractNamingEvidence(ctx context.Context, file io.ReaderAt, size int64) (o
 	defer cancel()
 	readCount := new(atomic.Int64)
 	doc, err := pdf.ExtractWithOptions(parseCtx, namingReaderAt{ctx: parseCtx, source: file, size: size, used: readCount}, size, pdf.Options{
-		Pages:           []pdf.PageRange{{First: 1, Last: maxNamingPages}},
-		Concurrency:     1,
-		IgnoreArtifacts: true,
+		// Keep opening-page extraction positional. A tagged document can
+		// otherwise require a second, document-wide structure tree walk.
+		Layout:                      pdf.LayoutOptions{IgnoreStructure: true},
+		Pages:                       []pdf.PageRange{{First: 1, Last: maxNamingPages}},
+		Concurrency:                 1,
+		IgnoreArtifacts:             true,
 		IgnoreAnnotationAppearances: true,
-		IncludeImages:   true,
+		IncludeImages:               true,
 		Limits: pdf.Limits{
 			MaxStreamBytes:       maxNamingStreamBytes,
 			MaxOperatorsPerPage:  maxNamingOperators,
@@ -98,7 +101,7 @@ func ExtractNamingEvidence(ctx context.Context, file io.ReaderAt, size int64) (o
 		out.Reason = namingContextReason(parseCtx.Err())
 		return out
 	}
-	if errors.Is(err, pdf.ErrPasswordRequired) {
+	if errors.Is(err, pdf.ErrPasswordRequired) || errors.Is(err, pdf.ErrFIPSUnsupported) {
 		out.Reason = "encrypted"
 		return out
 	}

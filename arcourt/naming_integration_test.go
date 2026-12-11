@@ -3,7 +3,9 @@ package arcourt
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"errors"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -408,5 +410,44 @@ func TestNamingRejectsInvalidProviderUsageBeforePersistence(t *testing.T) {
 	out := s.nameEvidence(context.Background(), NamingEvidence{Small: "MOTION TO DISMISS"})
 	if out.Source != "deterministic" || out.Reason != "provider_error" || out.Calls != 1 || out.Usage == nil || out.Usage.RequestBytes != 400 || out.Usage.Reported || !validNamingOutcome(out) {
 		t.Fatalf("invalid provider usage leaked into persisted outcome: %+v", out)
+	}
+}
+
+func TestNamingExtractionFailureKeepsOriginalPDF(t *testing.T) {
+	// A valid but large stream remains inside the transfer limit. It must
+	// bypass optional extraction, including on a verified repeat.
+	large := pdftest.Build(1, pdftest.Catalog(2), pdftest.Pages(3),
+		pdftest.Page(2, 4, "<< >>"), pdftest.Stream("", strings.Repeat(" ", maxNamingPDFBytes)))
+	for _, tc := range []struct {
+		reason string
+		data   []byte
+	}{
+		{"too_large", large},
+		{"encrypted", syntheticEncryptedPDF()},
+		{"unreadable", []byte("%PDF-1.7\nnot a valid page tree\n%%EOF\n")},
+	} {
+		t.Run(tc.reason, func(t *testing.T) {
+			s, f, req := namingDownloadFixture(t, 1, tc.data)
+			req.Naming = &NamingRequest{Provider: "openai", Model: "gpt-test", APIKey: "synthetic"}
+			client := &fakeNamingClient{}
+			s.namingClientFactory = func(NamingRequest, http.RoundTripper) (namingClient, error) { return client, nil }
+			result, err := s.Download(t.Context(), req, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			assertLocalCounts(t, result, DownloadCounts{Selected: 1, Succeeded: 1})
+			d := result.Documents[0]
+			if !d.Saved || d.Naming == nil || d.Naming.Source != "deterministic" || d.Naming.Reason != tc.reason || d.SHA256 != fmt.Sprintf("%x", sha256.Sum256(tc.data)) {
+				t.Fatalf("wrong fallback or digest: %+v", d)
+			}
+			repeat, err := s.Download(t.Context(), req, nil)
+			if err != nil || repeat.Documents[0].SkipReason != SkipVerified || repeat.Documents[0].Filename != d.Filename || len(f.calls) != 1 || len(client.calls) != 0 {
+				t.Fatalf("unexpected repeat or provider call: %+v %v", repeat, err)
+			}
+			got, err := os.ReadFile(filepath.Join(result.Directory, d.Filename))
+			if err != nil || !bytes.Equal(got, tc.data) {
+				t.Fatalf("original bytes lost: %v", err)
+			}
+		})
 	}
 }

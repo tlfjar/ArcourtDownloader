@@ -90,15 +90,15 @@
     },
     {
       "Name": "github.com/giraffesyo/pdf",
-      "Version": "v0.7.0",
-      "License": "MIT AND BSD-3-Clause",
-      "Source": "https://github.com/giraffesyo/pdf/tree/v0.7.0",
-      "Sum": "h1:/Iydu6KpVWDbDVXxtHSSDqAVKPSq2Ohskh6qPZhClkI=",
+      "Version": "v0.10.0",
+      "License": "Apache-2.0 AND BSD-3-Clause AND LicenseRef-Adobe-Core14",
+      "Source": "https://github.com/giraffesyo/pdf/tree/v0.10.0",
+      "Sum": "h1:eODFiTmaK80PqBnoMLYA8bFbUILS2g8X3sq7c5jmrqE=",
       "Materials": [
         {
           "Path": "LICENSE",
-          "SHA256": "2330b0fb5bc584a1bc43695ca70b131912e3c76af5cd185682b22e93557d2933",
-          "Text": "MIT License\n\nCopyright (c) 2026 Michael McQuade (@giraffesyo)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+          "SHA256": "ed5ca3bcfe29121b26a95e065e4fd394f1a0bfe7a8dd3b5385052de16c0e89aa",
+          "Text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright (c) 2026 Michael McQuade (@giraffesyo)\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
         },
         {
           "Path": "internal/encoding/glyphlist.go",
@@ -109,6 +109,21 @@
           "Path": "https://raw.githubusercontent.com/adobe-type-tools/agl-aglfn/master/LICENSE.md",
           "SHA256": "58147d341e7a34aa2196862395a34d2fd95716c41d5ed26efb59ab0e12f92089",
           "Text": "Redistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\nRedistributions of source code must retain the above copyright notice,\nthis list of conditions and the following disclaimer.\n\nRedistributions in binary form must reproduce the above copyright\nnotice, this list of conditions and the following disclaimer in the\ndocumentation and/or other materials provided with the distribution.\n\nNeither the name of Adobe nor the names of its contributors may be\nused to endorse or promote products derived from this software without\nspecific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+        },
+        {
+          "Path": "internal/cjk/data/NOTICE",
+          "SHA256": "22f5c60da7a7964af64918fb2ab251a9baabac7400edc965f2934aa0dbbce841",
+          "Text": "The *.bin tables are derived from the Unicode CMaps (Uni*-UTF32-H) of\nAdobe's cmap-resources, https://github.com/adobe-type-tools/cmap-resources,\nby ../internal/gen. They are distributed under the following license.\n\nCopyright 1990-2023 Adobe. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions\nare met:\n\nRedistributions of source code must retain the above copyright notice,\nthis list of conditions and the following disclaimer.\n\nRedistributions in binary form must reproduce the above copyright\nnotice, this list of conditions and the following disclaimer in the\ndocumentation and/or other materials provided with the distribution.\n\nNeither the name of Adobe nor the names of its contributors may be\nused to endorse or promote products derived from this software\nwithout specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+        },
+        {
+          "Path": "internal/stdfont/NOTICE",
+          "SHA256": "439045e71e9f0abb0f78062144d4e80a956a72a392d9c6e7a0fb86eb99e52c27",
+          "Text": "widths.go is derived from Adobe's Core 14 AFM files, distributed with\nMustRead.html, whose terms they are used under.\n\nModification, noted as those terms require: of each AFM file only the\nglyphs' advance widths are kept, keyed by the text each glyph name spells\n(through the Adobe Glyph List) or, for Symbol and ZapfDingbats, by code.\nThe AFM files themselves are not distributed.\n\nThe AFM files' copyright notices, retained:\n\nCopyright (c) 1985, 1987, 1988, 1989, 1997 Adobe Systems Incorporated. All Rights Reserved.ITC Zapf Dingbats is a registered trademark of International Typeface Corporation.\nCopyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.Times is a trademark of Linotype-Hell AG and/or its subsidiaries.\nCopyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries.\nCopyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated. All rights reserved.\nCopyright (c) 1989, 1990, 1991, 1992, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.\nCopyright (c) 1989, 1990, 1991, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.\n"
+        },
+        {
+          "Path": "internal/stdfont/MustRead.html",
+          "SHA256": "b226bfc00e1b8b8a80c7b3cfbbc322d13b4b0401f94cdeafdd93b2210ad802eb",
+          "Text": "<html>\n\n\t<head>\n\t\t<meta http-equiv=\"content-type\" content=\"text/html;charset=iso-8859-1\">\n\t\t<meta name=\"generator\" content=\"Adobe GoLive 4\">\n\t\t<title>Core 14 AFM Files - ReadMe</title>\n\t</head>\n\n\t<body bgcolor=\"white\">\n\t\t<font color=\"white\">or</font>\n\t\t<table border=\"0\" cellpadding=\"0\" cellspacing=\"2\">\n\t\t\t<tr>\n\t\t\t\t<td width=\"40\"></td>\n\t\t\t\t<td width=\"300\">This file and the 14 PostScript(R) AFM files it accompanies may be used, copied, and distributed for any purpose and without charge, with or without modification, provided that all copyright notices are retained; that the AFM files are not distributed without this file; that all modifications to this file or any of the AFM files are prominently noted in the modified file(s); and that this paragraph is not modified. Adobe Systems has no responsibility or obligation to support the use of the AFM files. <font color=\"white\">Col</font></td>\n\t\t\t</tr>\n\t\t</table>\n\t</body>\n\n</html>\n"
         }
       ]
     },
@@ -583,10 +598,70 @@
     }
   ],
   "Embeds": {
-    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/powershell.go.tmpl": "b7fed2656f846bad53b7dd95b8bd03e8ddc429e9e0613d4c8fe2eda193b8bc08",
-    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/xml.go.tmpl": "e0df11b785c5ca1a19f270b82121b20b59c3d80527d4566a2d30b2f8ed3c02ee",
-    "github.com/wailsapp/wails/v2/internal/frontend/runtime/ipc.js": "2f75a5e2282e82ec1c447291915b12636c39235a52df8ed87f9199beb4c060f2",
-    "github.com/wailsapp/wails/v2/internal/frontend/runtime/runtime_prod_desktop.js": "0d9c84aca0c6768a52d6fbe9be994a77f16f5a26e725d9ed8f5f305003ca658a",
-    "github.com/wailsapp/wails/v2/pkg/assetserver/defaultindex.html": "634fc500b790b9db9afe902666b16a66bb169e47863b0e29892daa4c51c28074"
+    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/powershell.go.tmpl": {
+      "SHA256": "b7fed2656f846bad53b7dd95b8bd03e8ddc429e9e0613d4c8fe2eda193b8bc08",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/xml.go.tmpl": {
+      "SHA256": "e0df11b785c5ca1a19f270b82121b20b59c3d80527d4566a2d30b2f8ed3c02ee",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/CNS1.bin": {
+      "SHA256": "b21e9ce5ae40f8b5f38faf0594c7d0c47242f402251289d566e24561228fbc85",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/GB1.bin": {
+      "SHA256": "2a5eb95ba5fcfe7975e381d8740f9bddec2da73bbf9155dd8c925e31bf56b674",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/Japan1.bin": {
+      "SHA256": "c63a3fe19c1fcb99ee8c7ef893659f3e0088532aafcd81e14f62330ec39093c3",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/KR.bin": {
+      "SHA256": "62c4ef2d90c86724357950a348044e85279476cc4fce3059c787a880ba882c1e",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/Korea1.bin": {
+      "SHA256": "9b08cd9f7f68a5b1060bb0ca5cfeced8df501e288348382d455e0b3f3e76fb87",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/wailsapp/wails/v2/internal/frontend/runtime/ipc.js": {
+      "SHA256": "2f75a5e2282e82ec1c447291915b12636c39235a52df8ed87f9199beb4c060f2",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "github.com/wailsapp/wails/v2/internal/frontend/runtime/runtime_prod_desktop.js": {
+      "SHA256": "0d9c84aca0c6768a52d6fbe9be994a77f16f5a26e725d9ed8f5f305003ca658a",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "github.com/wailsapp/wails/v2/pkg/assetserver/defaultindex.html": {
+      "SHA256": "634fc500b790b9db9afe902666b16a66bb169e47863b0e29892daa4c51c28074",
+      "Roles": [
+        "gui"
+      ]
+    }
   }
 }

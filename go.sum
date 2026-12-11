@@ -4,8 +4,8 @@ github.com/chromedp/chromedp v0.23.1 h1:CbK1Knbhe9H/m/KT3qfmuSG1c6ErR8ZjmmpHb4Fa
 github.com/chromedp/chromedp v0.23.1/go.mod h1:cz9BPo2oR1YBCu7e+KTdO+7uMvTTuEYh11fErlxdCuQ=
 github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
 github.com/coder/websocket v1.8.15/go.mod h1:NX3SzP+inril6yawo5CQXx8+fk145lPDC6pumgx0mVg=
-github.com/giraffesyo/pdf v0.7.0 h1:/Iydu6KpVWDbDVXxtHSSDqAVKPSq2Ohskh6qPZhClkI=
-github.com/giraffesyo/pdf v0.7.0/go.mod h1:Muaw8z05VWSvOjy7vjRxjcfDV8busvU53J4eoUps0DI=
+github.com/giraffesyo/pdf v0.10.0 h1:eODFiTmaK80PqBnoMLYA8bFbUILS2g8X3sq7c5jmrqE=
+github.com/giraffesyo/pdf v0.10.0/go.mod h1:D4dPdjxKzJNNKRhgtVEYGezUnXCRHw9fmDtG0mSSd80=
 github.com/go-json-experiment/json v0.0.0-20260214004413-d219187c3433 h1:vymEbVwYFP/L05h5TKQxvkXoKxNvTpjxYKdF1Nlwuao=
 github.com/go-json-experiment/json v0.0.0-20260214004413-d219187c3433/go.mod h1:tphK2c80bpPhMOI4v6bIc2xWywPfbqi1Z06+RcrMkDg=
 github.com/zendev-sh/goai v0.11.0 h1:nM/f8CtBEyiLeZCicZA9QlTQTc9rMUV8aO5eM2dsDJc=

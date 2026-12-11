@@ -241,13 +241,16 @@ func TestNamingEvidenceEncodesFirstTwoScannedPages(t *testing.T) {
 	}
 }
 
-func TestNamingEvidenceClassifiesEncryptedOversizedAndCanceled(t *testing.T) {
+func syntheticEncryptedPDF() []byte {
 	objects := []string{
 		pdftest.Catalog(2), pdftest.Pages(3), pdftest.Page(2, 4, "<< /Font << /F1 5 0 R >> >>"),
 		pdftest.Stream("", namingPageContent([]string{"MOTION TO COMPEL"})), pdftest.Helvetica(),
 	}
-	encrypted := pdftest.BuildEncrypted(1, pdftest.EncryptSpec{R: 3, UserPassword: "secret", OwnerPassword: "owner"}, objects...)
-	if e := evidenceFromBytes(encrypted); e.Reason != "encrypted" {
+	return pdftest.BuildEncrypted(1, pdftest.EncryptSpec{R: 3, UserPassword: "secret", OwnerPassword: "owner"}, objects...)
+}
+
+func TestNamingEvidenceClassifiesEncryptedOversizedAndCanceled(t *testing.T) {
+	if e := evidenceFromBytes(syntheticEncryptedPDF()); e.Reason != "encrypted" {
 		t.Fatalf("encrypted fixture: %+v", e)
 	}
 	if e := extractNamingEvidence(context.Background(), bytes.NewReader(nil), maxNamingPDFBytes+1); e.Reason != "too_large" {
