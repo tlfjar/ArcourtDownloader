@@ -19,12 +19,13 @@ the busy slot. The root service and fetcher are shared with the CLI.
 
 The nested `desktop/go.mod` deliberately replaces the root module with `..`, the
 root of **this same repository**, and has its own `go.sum`. No parent workspace or
-external repository is required. Wails resolves `golang.org/x/sys` v0.46.0 in the
-desktop module; the root keeps v0.44.0. Root Go tests/builds exclude the nested
+external repository is required. Both modules explicitly require
+`golang.org/x/sys` v0.50.0. Root Go tests/builds exclude the nested
 module and need no GUI tools.
 
 Use Windows 11 x64, a supported patched Go 1.27.3+ toolchain, and Node.js 24 LTS or
-newer. Validation used Go 1.26.9, Node 24.12.0, and npm 11.6.2. There are **no
+newer. CI and packaging pin Go 1.27.5. The checked frontend uses Node 24.12.0
+and npm 11.6.2. There are **no
 third-party frontend dependencies**. `package-lock.json` records the empty
 dependency graph. Node checks syntax, runs state tests, and copies four static
 assets for embedding. No dev server, bundler, C compiler, or browser download is

@@ -25,8 +25,10 @@ From the repository root on Windows, with the [testing prerequisites](testing.md
 ```
 
 Packaging requires PowerShell 7.4+, Go 1.27.5 and Node 24+. It selects the
-reviewed Go toolchain from `scripts/licenses/catalog.json` and restores the
-caller's `GOTOOLCHAIN` setting. The default command builds both executables and
+reviewed Go toolchain from `scripts/licenses/catalog.json` even when another Go
+version appears first on PATH. It restores the caller's environment, including
+variables that were unset. Go 1.27.3 is the module minimum. It does not select
+the packaging compiler. The default command builds both executables and
 creates a unique ignored `build/packages/` directory containing a development
 ZIP, external SPDX SBOM and `SHA256SUMS.txt`. It verifies the archive. No upload
 occurs. Repeat verification against unchanged source with:
@@ -42,6 +44,13 @@ Both modes require each executable's Authenticode status to be exactly
 unexpectedly signed states fail.
 
 ## Version and source identity
+
+The verifier checks each PE's executable role, main module, entry point,
+compiler, Windows amd64 v1 build settings, production tags and TLS root default.
+The CLI must also carry matching Go VCS metadata for a committed source tree.
+Wails builds with `-buildvcs=false`, so the GUI uses the linker stamp and
+Windows resources for source identity. Its only permitted local replacement
+is the root module at `v0.0.0 => ..`.
 
 CLI `--version`, the desktop About display, and `BUILD.json` carry the full
 [SemVer 2.0.0](https://semver.org/) version and source commit. Release builds

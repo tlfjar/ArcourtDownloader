@@ -1,5 +1,8 @@
 # Testing
 
+The [PR #13 review](dependency-review-13.md) records the compiler and dependency
+qualification results, native volume coverage, known gaps and rollback steps.
+
 Tests use fabricated cases, generated PDF bytes, temporary local files, and
 loopback HTTP servers. Automated checks and CI must not contact the court or use
 client documents, credentials, signed URLs, or personal browser profiles. Test

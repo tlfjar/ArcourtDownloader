@@ -1,5 +1,18 @@
 # Issue #15 verification evidence
 
+## Dependency requalification (2026-12-11)
+
+On native Windows 11 amd64 (10.0.26300), Go 1.27.5 and x/sys v0.50.0,
+both required FAT32 and exFAT runs passed at `41fe697` and again with the
+PDF v0.10.0 application code and module files in `0ef1a36`. Each run used a
+new 128 MiB disposable VHD, checked the mounted filesystem and recorded 47
+passing test/subtest entries. Each skipped only `TestMoveWindowsSymlinkSource`
+because creating that fixture returned `Incorrect function`. An elevated
+NTFS run covered the symlink cases and passed all 59 entries. See the
+[dependency review](dependency-review-13.md) for commands and limits.
+
+## Original qualification
+
 Implementation based on main `b3cacf9` (2026-10-12). Synthetic fixtures contain no
 court/client documents and make no paid AI or court requests.
 
