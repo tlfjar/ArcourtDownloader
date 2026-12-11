@@ -85,9 +85,28 @@ func graph(repo, role string) []pkg {
 			break
 		}
 		must(e)
+		if m := p.Module; m != nil {
+			if role == "gui" && m.Path == project {
+				if !desktopRoot(m, "") {
+					panic("Desktop local replace mismatch")
+				}
+			} else if m.Replace != nil {
+				panic("Unreviewed module replacement: " + m.Path)
+			}
+		}
 		out = append(out, p)
 	}
 	return out
+}
+
+// go list leaves a local replacement version empty. The linker
+// records the same replacement as (devel) in debug/buildinfo.
+func desktopRoot(m *debug.Module, version string) bool {
+	return m.Path == project && m.Version == "v0.0.0" && m.Replace != nil && m.Replace.Path == ".." && m.Replace.Version == version && m.Replace.Sum == ""
+}
+
+func localModule(path string) bool {
+	return path == project || path == project+"/desktop"
 }
 
 var marker = regexp.MustCompile(`ARCOURT_BUILD_V1\|([^|\x00]+)\|([^|\x00]+)\|(true|false)\|(cli|gui)\|END_ARCOURT_BUILD`)
@@ -110,18 +129,23 @@ func inspect(path, role, version, commit, release string) binary {
 	}
 	out.GoVersion = i.GoVersion
 	out.Modules = i.Deps
-	expected := project + "/cmd/arcourt-download"
+	mainPath, expected := project, project+"/cmd/arcourt-download"
 	if role == "gui" {
-		expected = project + "/desktop"
+		mainPath = project + "/desktop"
+		expected = mainPath
 	}
-	if i.Path != expected {
+	if i.Path != expected || i.Main.Path != mainPath || i.Main.Replace != nil {
 		panic("Wrong executable entry point")
 	}
 	settings := map[string]string{}
 	for _, s := range i.Settings {
 		settings[s.Key] = s.Value
 	}
-	for k, v := range map[string]string{"GOOS": "windows", "GOARCH": "amd64", "CGO_ENABLED": "0", "-trimpath": "true", "-buildmode": "exe", "-compiler": "gc", "GOAMD64": "v1", "DefaultGODEBUG": "x509sslcertoverrideplatform=0"} {
+	for k, v := range map[string]string{
+		"GOOS": "windows", "GOARCH": "amd64", "GOAMD64": "v1", "CGO_ENABLED": "0",
+		"-trimpath": "true", "-buildmode": "exe", "-compiler": "gc",
+		"DefaultGODEBUG": "x509sslcertoverrideplatform=0",
+	} {
 		if settings[k] != v {
 			panic("Unapproved build setting: " + k)
 		}
@@ -136,8 +160,17 @@ func inspect(path, role, version, commit, release string) binary {
 	if settings["GOEXPERIMENT"] != "" {
 		panic("Unreviewed Go experiment")
 	}
-	if revision := settings["vcs.revision"]; release == "true" && revision != "" && (revision != commit || settings["vcs.modified"] != "false") {
-		panic("Wrong/dirty VCS identity")
+	// Wails builds with -buildvcs=false. Its linker stamp and Windows
+	// resources still have to match. The CLI includes Go's own VCS record.
+	revision := settings["vcs.revision"]
+	if role == "cli" && commit != "unborn" && revision == "" {
+		panic("Missing CLI VCS identity")
+	}
+	if revision != "" {
+		dirty := release == "false" && strings.HasSuffix(commit, "-dirty")
+		if settings["vcs"] != "git" || revision != strings.TrimSuffix(commit, "-dirty") || settings["vcs.modified"] != fmt.Sprint(dirty) {
+			panic("Wrong/dirty VCS identity")
+		}
 	}
 	return out
 }
@@ -158,20 +191,6 @@ func main() {
 	release := flag.String("release", "false", "expected release flag")
 	out := flag.String("out", "", "output file")
 	flag.Parse()
-	if *mode == "inspect" {
-		var all []binary
-		for _, r := range []string{"cli", "gui"} {
-			n := "arcourt-download.exe"
-			if r == "gui" {
-				n = "ArcourtDownloader.exe"
-			}
-			all = append(all, inspect(filepath.Join(*bins, n), r, *version, *commit, *release))
-		}
-		b, e := json.Marshal(all)
-		must(e)
-		fmt.Println(string(b))
-		return
-	}
 	var cat catalog
 	must(json.Unmarshal(read(filepath.Join(*repo, "scripts/licenses/catalog.json")), &cat))
 	byKey := map[string]component{}
@@ -179,6 +198,9 @@ func main() {
 	notices.WriteString("THIRD-PARTY NOTICES\n\nArcourt Downloader's 0BSD license does not relicense the components below.\nTexts are preserved from the reviewed upstream sources; line endings are normalized.\n\n")
 	for _, c := range cat.Components {
 		key := c.Name + "@" + c.Version
+		if c.Name == "Go standard library" && c.Version != runtime.Version() {
+			panic("Unreviewed Go toolchain: " + runtime.Version())
+		}
 		if c.License == "" || len(c.Materials) == 0 {
 			panic("Unresolved license: " + key)
 		}
@@ -208,10 +230,24 @@ func main() {
 	if _, ok := byKey["Unicode data@"+unicode.Version]; !ok {
 		panic("Unreviewed Unicode version: " + unicode.Version)
 	}
+	if *mode == "inspect" {
+		var all []binary
+		for _, r := range []string{"cli", "gui"} {
+			n := "arcourt-download.exe"
+			if r == "gui" {
+				n = "ArcourtDownloader.exe"
+			}
+			all = append(all, inspect(filepath.Join(*bins, n), r, *version, *commit, *release))
+		}
+		b, e := json.Marshal(all)
+		must(e)
+		fmt.Println(string(b))
+		return
+	}
 	if *mode == "notices" {
 		for _, role := range []string{"cli", "gui"} {
 			for _, p := range graph(*repo, role) {
-				if p.Module == nil || strings.HasPrefix(p.Module.Path, project) {
+				if p.Module == nil || localModule(p.Module.Path) {
 					continue
 				}
 				key := p.Module.Path + "@" + p.Module.Version
@@ -232,9 +268,6 @@ func main() {
 	for _, c := range cat.Components {
 		base := ""
 		if c.Name == "Go standard library" {
-			if c.Version != runtime.Version() {
-				panic(fmt.Sprintf("Unreviewed Go toolchain: found %s; license catalog requires %s. Set GOTOOLCHAIN=%s before running release-tool.", runtime.Version(), c.Version, c.Version))
-			}
 			base = runtime.GOROOT()
 		}
 		if strings.HasPrefix(c.Name, "Wails ") {
@@ -274,7 +307,7 @@ func main() {
 		executable := read(filepath.Join(*bins, name))
 		for _, p := range graphs[role] {
 			for _, f := range p.EmbedFiles {
-				if strings.HasPrefix(p.ImportPath, project) {
+				if p.Module != nil && localModule(p.Module.Path) {
 					continue
 				}
 				content := read(filepath.Join(p.Dir, f))
@@ -322,27 +355,29 @@ func main() {
 		relationships = append(relationships, object{"spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES", "relatedSpdxElement": pid}, object{"spdxElementId": pid, "relationshipType": "CONTAINS", "relatedSpdxElement": fid})
 		expected := map[string]string{}
 		for _, p := range graphs[role] {
-			if p.Module != nil && !strings.HasPrefix(p.Module.Path, project) {
+			if p.Module != nil && !localModule(p.Module.Path) {
 				expected[p.Module.Path+"@"+p.Module.Version] = p.Module.Sum
 			}
 		}
+		foundRoot := false
 		for _, m := range bin.Modules {
 			if m.Path == project && role == "gui" {
-				if m.Replace == nil || m.Replace.Path != ".." {
+				if foundRoot || !desktopRoot(m, "(devel)") {
 					panic("Desktop local replace mismatch")
 				}
+				foundRoot = true
 				continue
 			}
 			key := m.Path + "@" + m.Version
 			c, ok := byKey[key]
-			if !ok || c.Sum != m.Sum || expected[key] != m.Sum || m.Replace != nil {
+			if !ok || m.Sum == "" || c.Sum != m.Sum || expected[key] != m.Sum || m.Replace != nil {
 				panic("Unreviewed or wrong binary dependency: " + key)
 			}
 			delete(expected, key)
 			used[key] = true
 			relationships = append(relationships, object{"spdxElementId": pid, "relationshipType": "DEPENDS_ON", "relatedSpdxElement": id(key)})
 		}
-		if len(expected) != 0 {
+		if len(expected) != 0 || (role == "gui" && !foundRoot) {
 			panic("Binary dependency graph differs from target source")
 		}
 		for _, c := range cat.Components {

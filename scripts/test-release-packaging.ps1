@@ -46,6 +46,11 @@ Mutation 'missing-sbom' { param($z) $z.GetEntry('SBOM.spdx.json').Delete() } 'Mi
 Mutation 'fixture-inclusion' { param($z) $z.CreateEntry('ArcourtDownloader-fixture.exe') | Out-Null } 'Unsafe/unexpected'
 Mutation 'traversal' { param($z) $z.CreateEntry('../outside.txt') | Out-Null } 'Unsafe/unexpected'
 Mutation 'duplicate-name' { param($z) $z.CreateEntry('LICENSE') | Out-Null } 'Unsafe/unexpected'
+Mutation 'altered-embedded-sbom' { param($z)
+    $entry = $z.GetEntry('SBOM.spdx.json')
+    $stream = $entry.Open()
+    try { $stream.WriteByte(0) } finally { $stream.Dispose() }
+} 'Internal/external SBOM mismatch'
 Mutation 'unsafe-profile' { param($z) $z.CreateEntry('settings.json') | Out-Null } 'Unsafe/unexpected'
 
 # Rehash inner and outer containers so semantic checks must detect these changes.
@@ -84,6 +89,27 @@ try {
     $result = & go run ./scripts/release-tool -mode inspect -binaries $unpacked -version development -commit $badIdentity.commit 2>&1
     if ($LASTEXITCODE -eq 0 -or ($result -join "`n") -notmatch 'Wrong version/commit') { throw 'Binary identity mismatch was not rejected.' }
     Write-Host 'PASS rejection: actual binary wrong commit'
+
+    # Edit only scratch copies. Latin1 maps each byte to one character, so
+    # equal-length substitutions leave the PE layout intact.
+    $probe = Join-Path $testRoot 'modified-cli'
+    New-Item -ItemType Directory -Path $probe | Out-Null
+    Copy-Item -LiteralPath (Join-Path $unpacked 'ArcourtDownloader.exe') -Destination $probe
+    $image = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Join-Path $unpacked 'arcourt-download.exe')))
+    $compiler = Get-ReviewedGoToolchain
+    foreach ($case in @(
+        @{name='compiler';old=$compiler;new=('x' * $compiler.Length);error='Binary/toolchain mismatch'}
+        @{name='role';old='|cli|END_ARCOURT_BUILD';new='|gui|END_ARCOURT_BUILD';error='Wrong version/commit/release/role'}
+        @{name='architecture';old='GOAMD64=v1';new='GOAMD64=v3';error='Unapproved build setting: GOAMD64'}
+        @{name='TLS roots';old='x509sslcertoverrideplatform=0';new='x509sslcertoverrideplatform=1';error='Unapproved build setting: DefaultGODEBUG'}
+    )) {
+        if (-not $image.Contains($case.old) -or $case.old.Length -ne $case.new.Length) { throw "Missing PE test field: $($case.name)" }
+        $changed = $image.Replace($case.old,$case.new)
+        [IO.File]::WriteAllBytes((Join-Path $probe 'arcourt-download.exe'),[Text.Encoding]::Latin1.GetBytes($changed))
+        $result = & go run ./scripts/release-tool -mode inspect -binaries $probe -version development -commit $identity.commit 2>&1
+        if ($LASTEXITCODE -eq 0 -or ($result -join " ") -notmatch $case.error) { throw "Incorrect rejection for $($case.name): $result" }
+        Write-Host "PASS rejection: modified PE $($case.name)"
+    }
 } finally { Pop-Location; $env:GOTOOLCHAIN = $previousToolchain }
 
 # Test the official invocation using an isolated clean tagged repository.
