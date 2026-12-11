@@ -33,8 +33,8 @@ and compares the complete module set and sums with `debug/buildinfo` from the
 actual PE files. The GUI tags must be exactly
 `desktop,wv2runtime.error,production`; CLI tags must be empty. The desktop's
 local root-module replacement is checked and uses the same stamped source
-commit, not the placeholder `v0.0.0`. `golang.org/x/sys` is v0.44.0 in the CLI
-and v0.49.0 in the GUI; both versions remain in notices and SPDX.
+commit, not the placeholder `v0.0.0`. The CLI and GUI both use
+`golang.org/x/sys` v0.50.0 and share one notice and SPDX package.
 
 - chromedp v0.23.1 includes its own remote WebSocket client. Neither the
   gobwas modules nor chromedp/sysutil remain. cdproto v0.160.1 selects the
