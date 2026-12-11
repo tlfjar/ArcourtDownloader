@@ -89,6 +89,20 @@
       ]
     },
     {
+      "Name": "github.com/coder/websocket",
+      "Version": "v1.8.15",
+      "License": "ISC",
+      "Source": "https://github.com/coder/websocket/tree/v1.8.15",
+      "Sum": "h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=",
+      "Materials": [
+        {
+          "Path": "LICENSE.txt",
+          "SHA256": "cc0975a5f6305145bdd7b41ce9479632fdac3870e6ac4281f28017f18c767c4e",
+          "Text": "Copyright (c) 2025 Coder\n\nPermission to use, copy, modify, and distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n"
+        }
+      ]
+    },
+    {
       "Name": "github.com/giraffesyo/pdf",
       "Version": "v0.7.0",
       "License": "MIT AND BSD-3-Clause",
@@ -472,10 +486,10 @@
     },
     {
       "Name": "github.com/zendev-sh/goai",
-      "Version": "v0.10.6",
+      "Version": "v0.11.0",
       "License": "MIT",
-      "Source": "https://github.com/zendev-sh/goai/tree/v0.10.6",
-      "Sum": "h1:Sz/DioCZPIaiaEXTqKh7Xl/lU40VHFq9B2hPgldIqxE=",
+      "Source": "https://github.com/zendev-sh/goai/tree/v0.11.0",
+      "Sum": "h1:nM/f8CtBEyiLeZCicZA9QlTQTc9rMUV8aO5eM2dsDJc=",
       "Materials": [
         {
           "Path": "LICENSE",

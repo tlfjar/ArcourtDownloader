@@ -180,7 +180,7 @@ func main() {
 		}
 		for _, token := range strings.Fields(c.License) {
 			switch token {
-			case "AND", "OR", "MIT", "Unlicense", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "Unicode-3.0", "SunPro", "LicenseRef-Cephes", "LicenseRef-Rijndael":
+			case "AND", "OR", "MIT", "ISC", "Unlicense", "BSD-1-Clause", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "Unicode-3.0", "SunPro", "LicenseRef-Cephes", "LicenseRef-Rijndael":
 			default:
 				panic("Unreviewed license expression: " + key)
 			}
