@@ -111,6 +111,12 @@ func localModule(path string) bool {
 
 var marker = regexp.MustCompile(`ARCOURT_BUILD_V1\|([^|\x00]+)\|([^|\x00]+)\|(true|false)\|(cli|gui)\|END_ARCOURT_BUILD`)
 
+// Before the first commit Go omits vcs.revision. The development resolver
+// appends -dirty when the new working tree already contains source files.
+func requiresCLIRevision(commit, release string) bool {
+	return release != "false" || strings.TrimSuffix(commit, "-dirty") != "unborn"
+}
+
 func inspect(path, role, version, commit, release string) binary {
 	b := read(path)
 	matches := marker.FindAllSubmatch(b, -1)
@@ -163,7 +169,7 @@ func inspect(path, role, version, commit, release string) binary {
 	// Wails builds with -buildvcs=false. Its linker stamp and Windows
 	// resources still have to match. The CLI includes Go's own VCS record.
 	revision := settings["vcs.revision"]
-	if role == "cli" && commit != "unborn" && revision == "" {
+	if role == "cli" && revision == "" && requiresCLIRevision(commit, release) {
 		panic("Missing CLI VCS identity")
 	}
 	if revision != "" {
