@@ -3,7 +3,11 @@ package arcourt
 import (
 	"bytes"
 	"context"
+	"crypto/fips140"
 	"fmt"
+	"io"
+	"os"
+	"os/exec"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -241,13 +245,16 @@ func TestNamingEvidenceEncodesFirstTwoScannedPages(t *testing.T) {
 	}
 }
 
-func TestNamingEvidenceClassifiesEncryptedOversizedAndCanceled(t *testing.T) {
+func syntheticEncryptedPDF() []byte {
 	objects := []string{
 		pdftest.Catalog(2), pdftest.Pages(3), pdftest.Page(2, 4, "<< /Font << /F1 5 0 R >> >>"),
 		pdftest.Stream("", namingPageContent([]string{"MOTION TO COMPEL"})), pdftest.Helvetica(),
 	}
-	encrypted := pdftest.BuildEncrypted(1, pdftest.EncryptSpec{R: 3, UserPassword: "secret", OwnerPassword: "owner"}, objects...)
-	if e := evidenceFromBytes(encrypted); e.Reason != "encrypted" {
+	return pdftest.BuildEncrypted(1, pdftest.EncryptSpec{R: 3, UserPassword: "secret", OwnerPassword: "owner"}, objects...)
+}
+
+func TestNamingEvidenceClassifiesEncryptedOversizedAndCanceled(t *testing.T) {
+	if e := evidenceFromBytes(syntheticEncryptedPDF()); e.Reason != "encrypted" {
 		t.Fatalf("encrypted fixture: %+v", e)
 	}
 	if e := extractNamingEvidence(context.Background(), bytes.NewReader(nil), maxNamingPDFBytes+1); e.Reason != "too_large" {
@@ -261,8 +268,32 @@ func TestNamingEvidenceClassifiesEncryptedOversizedAndCanceled(t *testing.T) {
 	}
 }
 
+func TestNamingEvidenceEncryptedFIPSOnly(t *testing.T) {
+	// Generate the legacy encrypted fixture outside the child. FIPS-only
+	// processes reject the algorithms needed to create it as well as read it.
+	if os.Getenv("ARCOURT_TEST_FIPS_CHILD") == "1" {
+		if !fips140.Enforced() {
+			t.Fatal("child did not enter FIPS-only mode")
+		}
+		data, err := io.ReadAll(os.Stdin)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if e := evidenceFromBytes(data); e.Reason != "encrypted" || e.Small != "" || len(e.Images) != 0 {
+			t.Fatalf("expected encrypted fallback, got %+v", e)
+		}
+		return
+	}
+	cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestNamingEvidenceEncryptedFIPSOnly$")
+	cmd.Env = append(os.Environ(), "GODEBUG=fips140=only", "ARCOURT_TEST_FIPS_CHILD=1")
+	cmd.Stdin = bytes.NewReader(syntheticEncryptedPDF())
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("FIPS-only extraction failed: %v\n%s", err, out)
+	}
+}
+
 func TestNamingEvidenceRejectsParserWorkLimits(t *testing.T) {
-	// A valid PDF stream that inflates past the configured one-megabyte
+	// A valid PDF stream that inflates past the configured four-megabyte
 	// parser limit must not leak a partial title to the provider.
 	content := "BT /F1 12 Tf 72 700 Td (ORDER DENYING RELIEF) Tj ET\n" + strings.Repeat(" ", maxNamingStreamBytes+1)
 	data := pdftest.Build(1,

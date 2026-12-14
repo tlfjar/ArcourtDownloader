@@ -9,7 +9,10 @@ The project license does not replace dependency licenses.
 Use a branch and pull request with a focused explanation of the problem, resulting
 behavior, and verification. For larger changes, discuss the intended behavior in
 an issue first. Dependency updates receive ordinary review; there is no automatic
-merge policy.
+merge policy. Keep chromedp and its matching cdproto, giraffesyo/pdf, goai,
+and x/sys in separate reviews. Dependabot excludes them from routine version
+groups in both modules. Security updates remain enabled. Reconcile each module
+separately, including the production notices and license inventory.
 
 The root Go module contains `arcourt/` and the thin `cmd/arcourt-download/` CLI.
 The separate `desktop/` module contains the Wails shell and controller, and

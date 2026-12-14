@@ -53,9 +53,11 @@ func TestDocketDOMFixtures(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			currentPage.Store(strings.ReplaceAll(string(page), "60CV-2026-1", tc.replace))
-			var d caseDiscovery
-			if err := chromedp.Run(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-1"), chromedp.WaitReady("body", chromedp.ByQuery),
-				chromedp.Evaluate(extractCaseInfoJS, &d.Info), chromedp.Evaluate(extractDocketRowsJS, &d.Rows), chromedp.Evaluate(inspectDocketCoverageJS, &d.Coverage)); err != nil {
+			if err := navigateCasePage(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-1"), chromedp.WaitReady(chromedp.CSS("body"))); err != nil {
+				t.Fatal(err)
+			}
+			d, err := extractCaseDOM(ctx)
+			if err != nil {
 				t.Fatal(err)
 			}
 			if err := validateCaseNumberMatch(d.Info.CaseNumber, "60CV-2026-1"); !errors.Is(err, tc.want) {
@@ -75,22 +77,29 @@ func TestDocketDOMFixtures(t *testing.T) {
 	}
 	// A body case number remains a supported fallback when there is no label.
 	currentPage.Store(`<h1>Fixture v Fixture</h1><p>60CV-2026-1</p>`)
-	var info CaseInfo
-	if err := chromedp.Run(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-2"), chromedp.Evaluate(extractCaseInfoJS, &info)); err != nil {
+	if err := chromedp.Do(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-2")); err != nil {
+		t.Fatal(err)
+	}
+	info, err := chromedp.Run(ctx, chromedp.Evaluate[CaseInfo](extractCaseInfoJS))
+	if err != nil {
 		t.Fatal(err)
 	}
 	if info.CaseNumber != "60CV-2026-1" {
 		t.Fatalf("body fallback=%q", info.CaseNumber)
 	}
 	currentPage.Store(`<h1>Fixture v Fixture</h1>`)
-	if err := chromedp.Run(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-1"), chromedp.Evaluate(extractCaseInfoJS, &info)); err != nil {
+	if err := chromedp.Do(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-1")); err != nil {
+		t.Fatal(err)
+	}
+	info, err = chromedp.Run(ctx, chromedp.Evaluate[CaseInfo](extractCaseInfoJS))
+	if err != nil {
 		t.Fatal(err)
 	}
 	if info.CaseNumber != "" {
 		t.Fatal("address bar was used as case identity")
 	}
 	currentPage.Store(`<title>403 Forbidden</title><h1>403 Forbidden</h1>`)
-	if err := chromedp.Run(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-1")); err != nil {
+	if err := chromedp.Do(ctx, chromedp.Navigate(server.URL+"/case/60CV-2026-1")); err != nil {
 		t.Fatal(err)
 	}
 	if err := waitForCasePageReady(ctx, "60CV-2026-1"); !errors.Is(err, ErrCaseAccessDenied) || shouldRetryCasePageLoad(err) {

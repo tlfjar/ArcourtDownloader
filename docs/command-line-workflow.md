@@ -197,7 +197,7 @@ exports are ignored only when saved under an ignored output directory.
 
 ## Build and local fixture verification (developers)
 
-From the repository root, with Go 1.26 or newer on PATH:
+From the repository root, with Go 1.27.3 or newer on PATH:
 
 ```powershell
 .\scripts\check.ps1 -CoreOnly

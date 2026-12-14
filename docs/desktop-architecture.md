@@ -1,7 +1,7 @@
 # Windows desktop application
 
-Arcourt Downloader pins **Wails v2.16.0** with embedded HTML/CSS/JavaScript. Framework and CLI versions match.
-The choice follows the official [release](https://github.com/wailsapp/wails/releases/tag/v2.16.0),
+Arcourt Downloader pins **Wails v2.17.1** with embedded HTML/CSS/JavaScript. Framework and CLI versions match.
+The choice follows the official [release](https://github.com/wailsapp/wails/releases/tag/v2.17.1),
 [installation prerequisites](https://v2.wails.io/docs/gettingstarted/installation/),
 [build guide](https://v2.wails.io/docs/gettingstarted/building/), and
 [window lifecycle options](https://v2.wails.io/docs/reference/options/).
@@ -19,12 +19,13 @@ the busy slot. The root service and fetcher are shared with the CLI.
 
 The nested `desktop/go.mod` deliberately replaces the root module with `..`, the
 root of **this same repository**, and has its own `go.sum`. No parent workspace or
-external repository is required. Wails resolves `golang.org/x/sys` v0.46.0 in the
-desktop module; the root keeps v0.44.0. Root Go tests/builds exclude the nested
+external repository is required. Both modules explicitly require
+`golang.org/x/sys` v0.50.0. Root Go tests/builds exclude the nested
 module and need no GUI tools.
 
-Use Windows 11 x64, a supported patched Go 1.26+ toolchain, and Node.js 24 LTS or
-newer. Validation used Go 1.26.9, Node 24.12.0, and npm 11.6.2. There are **no
+Use Windows 11 x64, a supported patched Go 1.27.3+ toolchain, and Node.js 24 LTS or
+newer. CI and packaging pin Go 1.27.5. The checked frontend uses Node 24.12.0
+and npm 11.6.2. There are **no
 third-party frontend dependencies**. `package-lock.json` records the empty
 dependency graph. Node checks syntax, runs state tests, and copies four static
 assets for embedding. No dev server, bundler, C compiler, or browser download is
@@ -61,7 +62,7 @@ Edge or Google Chrome** separately loads court pages with chromedp. Microsoft's
 explains the distinction. Install WebView2 from
 [Microsoft](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
 The build's `error` strategy reports a missing runtime instead of downloading it.
-`go run github.com/wailsapp/wails/v2/cmd/wails@v2.16.0 doctor` checks prerequisites.
+`go run github.com/wailsapp/wails/v2/cmd/wails@v2.17.1 doctor` checks prerequisites.
 End users need neither Go nor Node.
 
 1. Open **Settings & diagnostics**. Supply a verified public HTTP(S) case page

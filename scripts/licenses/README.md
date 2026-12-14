@@ -5,7 +5,7 @@ It preserves upstream text, its normalized UTF-8 SHA-256, the source-relative
 filename and the Go module content checksum. `THIRD_PARTY_NOTICES.txt` is its
 deterministic rendering. The standard-library-only generator is
 `scripts/release-tool` version `arcourt-release-tool-1`; there is no floating
-generator download. Go **1.26.11** is required until its license inventory is
+generator download. Go **1.27.5** is required until its license inventory is
 reviewed again. Packaging requires PowerShell **7.4+** and Node **24+**.
 
 Run `./scripts/generate-notices.ps1` to render notices, or add `-Check` to check
@@ -33,14 +33,26 @@ and compares the complete module set and sums with `debug/buildinfo` from the
 actual PE files. The GUI tags must be exactly
 `desktop,wv2runtime.error,production`; CLI tags must be empty. The desktop's
 local root-module replacement is checked and uses the same stamped source
-commit, not the placeholder `v0.0.0`. `golang.org/x/sys` is v0.44.0 in the CLI
-and v0.46.0 in the GUI; both versions remain in notices and SPDX.
+commit, not the placeholder `v0.0.0`. The CLI and GUI both use
+`golang.org/x/sys` v0.50.0 and share one notice and SPDX package.
 
+- chromedp v0.23.1 includes its own remote WebSocket client. Neither the
+  gobwas modules nor chromedp/sysutil remain. cdproto v0.160.1 selects the
+  standard JSON v2 implementation on Go 1.27. The experimental JSON module
+  remains in the portable module graph for older compilers only. Both PE
+  inventories include coder/websocket v1.8.15 through GoAI v0.11.0.
+- PDF v0.10.0 ships under Apache-2.0. Preserve the glyph list header
+  and Adobe license, the CJK cmap-resources notice, the Core 14 AFM
+  modification and attribution notice and the complete MustRead.html terms.
+  Both binaries contain the same five CJK data files. The catalog checks
+  hashes and binary membership separately for each embedded file. SPDX
+  links both executables to each shared file under BSD-3-Clause and includes
+  the AFM terms as LicenseRef-Adobe-Core14.
 - The application npm lockfile contains no third-party dependencies. The four
   local frontend files are 0BSD, checked against source and bytes embedded in
   the GUI. A clean `dist` prevents stale files from entering `go:embed all:`.
   Generated `wailsjs` bindings/wrappers are outside `dist` and are not shipped.
-- Wails v2.16.0 embeds production JavaScript/IPC, a fallback HTML page, and
+- Wails v2.17.1 embeds production JavaScript/IPC, a fallback HTML page, and
   go-toast embeds PowerShell/XML templates. These are recorded with their exact
   hashes. Wails runtime's package.json says ISC, but the repository's explicit
   MIT license grants permission for this source; the MIT grant and Lea Anthony
@@ -51,8 +63,9 @@ and v0.46.0 in the GUI; both versions remain in notices and SPDX.
   code. Winc also retains the original BSD-3-Clause w32/gform notices and
   distinct source copyright headers. Their full licenses are retained, including
   the upstream Apache copyright appendix. go-webview2 includes its loader's
-  separate MIT notice and copied go-ole notice. Mimetype's copied Go JSON parser
-  has a BSD-3-Clause notice, included alongside its MIT license.
+  separate MIT notice and copied go-ole notice. Wails now uses
+  github.com/gabriel-vasile/mimetype v1.4.16 under MIT. The old fork and
+  its copied JSON parser are absent from the production build.
 - The default Go WebView2 loader is compiled; `native_webview2loader` is
   forbidden. `wv2runtime.error` does not retain the Microsoft bootstrapper.
   The generator intersects Go's embed inventory with bytes present in the
@@ -64,10 +77,10 @@ and v0.46.0 in the GUI; both versions remain in notices and SPDX.
   SunPro math notices, and the source's Cephes and public-domain Rijndael grants
   (the latter two use SPDX LicenseRef entries with their full extracted text).
   These are source-component notices; individual unused functions may be removed
-  by the linker. Unicode
-  15.0.0 data in Go, x/text and uniseg is covered by the Unicode notice fetched
-  from https://www.unicode.org/license.txt on 2026-10-02 and pinned in the catalog.
-  Go 1.26 selects x/text's 15.0.0 tables; the Go 1.27-only 17.0.0 files do not ship.
+  by the linker. Go 1.27.5 and x/text select Unicode 17.0.0
+  (including the build-tagged norm and cases tables). Only the GUI also
+  includes uniseg's Unicode 15.0.0 data. Both use the same Unicode V3 notice
+  checked against https://www.unicode.org/license.txt on 2026-12-11.
 - `desktop/tools/icon` creates original artwork; Windows manifest/version
   resources are project assets. No external font/image/icon library is embedded.
 

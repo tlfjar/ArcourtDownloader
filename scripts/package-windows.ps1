@@ -75,4 +75,4 @@ try {
     if ($UnsignedRelease) { & (Join-Path $PSScriptRoot 'verify-release-assets.ps1') -AssetsPath $destination -Tag $assetTag -UnsignedRelease }
     else { & (Join-Path $PSScriptRoot 'verify-release-assets.ps1') -AssetsPath $destination -Tag $assetTag -Local }
     Write-Output "Package assets: $destination"
-} finally { foreach ($key in $previous.Keys) { [Environment]::SetEnvironmentVariable($key,$previous[$key]) } }
+} finally { Restore-ProcessEnvironment $previous }

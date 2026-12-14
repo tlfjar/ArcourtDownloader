@@ -1,5 +1,14 @@
 # AI connector evaluation for issue #8
 
+The current adapter uses GoAI v0.11.0 with its original single-step text
+contract. All four providers use the pinned HTTP destinations below.
+The SDK's realtime support brings in coder/websocket v1.8.15 (ISC).
+Naming enables no realtime connection. The structured output regression uses
+a synthetic response and an injected transport. Production still validates
+plain labels and uses the standard filename when naming fails.
+
+## Original evaluation
+
 Evaluated on 2026-10-08 against the checked-out Go 1.26 modules and Go 1.27.1 on Windows/amd64, then extended on 2026-10-12 for bounded scanned-page input. The application needs one local generation call to a user-selected provider, bounded text or inline images, reported usage when available, explicit credentials, cancellation, and an injectable transport for offline tests.
 
 | Package and release | Requested provider paths | Fit for text, images, model IDs, usage, transport and cancellation | Runtime controls and footprint |

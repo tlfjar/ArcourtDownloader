@@ -25,3 +25,15 @@ function New-BuildDirectory {
     New-Item -ItemType Directory -Path $target -Force | Out-Null
     return $target
 }
+
+# PowerShell can coerce $null to an empty string at a .NET method boundary.
+# On recent runtimes an empty value is distinct from a missing variable.
+function Restore-ProcessEnvironment([hashtable]$Snapshot) {
+    foreach ($key in $Snapshot.Keys) {
+        if ($null -eq $Snapshot[$key]) {
+            [Environment]::SetEnvironmentVariable($key, [NullString]::Value, 'Process')
+        } else {
+            [Environment]::SetEnvironmentVariable($key, $Snapshot[$key], 'Process')
+        }
+    }
+}

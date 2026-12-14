@@ -11,6 +11,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'common.ps1')
 $repo = Split-Path -Parent $PSScriptRoot
 if (-not $ReportPath) {
     $name = if ($Corpus -eq 'v3') {
@@ -83,16 +84,14 @@ try {
         $plainKey = $null
     } else {
         foreach ($name in @('ARCOURT_BENCH_ACK', 'ARCOURT_BENCH_PROVIDER', 'ARCOURT_BENCH_MODEL', 'ARCOURT_BENCH_MAX_CALLS', 'ARCOURT_BENCH_MAX_REQUEST_BYTES', 'ARCOURT_BENCH_KEY')) {
-            [Environment]::SetEnvironmentVariable($name, $null, 'Process')
+            [Environment]::SetEnvironmentVariable($name, [NullString]::Value, 'Process')
         }
     }
     & go test ./arcourt -run '^TestNamingBenchmark$' -count=1 -v -timeout=60m
     if ($LASTEXITCODE -ne 0) { throw "Naming benchmark failed with exit code $LASTEXITCODE." }
     Write-Host "Report: $ReportPath"
 } finally {
-    [Environment]::SetEnvironmentVariable('ARCOURT_BENCH_KEY', $null, 'Process')
-    foreach ($name in $environmentNames) {
-        [Environment]::SetEnvironmentVariable($name, $savedEnvironment[$name], 'Process')
-    }
+    [Environment]::SetEnvironmentVariable('ARCOURT_BENCH_KEY', [NullString]::Value, 'Process')
+    Restore-ProcessEnvironment $savedEnvironment
     Pop-Location
 }

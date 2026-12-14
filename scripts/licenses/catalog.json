@@ -2,9 +2,9 @@
   "Components": [
     {
       "Name": "atotto clipboard (Wails copy)",
-      "Version": "snapshot-in-wails-v2.16.0",
+      "Version": "snapshot-in-wails-v2.17.1",
       "License": "BSD-3-Clause",
-      "Source": "https://github.com/wailsapp/wails/blob/v2.16.0/internal/frontend/desktop/windows/win32/clipboard.go",
+      "Source": "https://github.com/wailsapp/wails/blob/v2.17.1/internal/frontend/desktop/windows/win32/clipboard.go",
       "Materials": [
         {
           "Path": "https://raw.githubusercontent.com/atotto/clipboard/v0.1.4/LICENSE",
@@ -48,57 +48,71 @@
     },
     {
       "Name": "github.com/chromedp/cdproto",
-      "Version": "v0.0.0-20260321001828-e3e3800016bc",
+      "Version": "v0.160.1",
       "License": "MIT",
-      "Source": "https://github.com/chromedp/cdproto",
-      "Sum": "h1:wkN/LMi5vc60pBRWx6qpbk/aEvq3/ZVNpnMvsw8PVVU=",
+      "Source": "https://github.com/chromedp/cdproto/tree/v0.160.1",
+      "Sum": "h1:70dLyj3MfhJG6CzwUSdbSszo0QdXpr5bYM/q+w78KBc=",
       "Materials": [
         {
           "Path": "LICENSE",
-          "SHA256": "a0420372ef7d3cf6d111994ee3ed30e606d5043ee9be12b270f6441b60e19bab",
-          "Text": "The MIT License (MIT)\n\nCopyright (c) 2016-2025 Kenneth Shaw\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+          "SHA256": "825f37ca7b6235d5f40cea575ce2418b375fb87f295197a00c00dcaea99d82fd",
+          "Text": "The MIT License (MIT)\n\nCopyright (c) 2016-2026 Kenneth Shaw\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
         }
       ]
     },
     {
       "Name": "github.com/chromedp/chromedp",
-      "Version": "v0.15.1",
+      "Version": "v0.23.1",
       "License": "MIT",
-      "Source": "https://github.com/chromedp/chromedp",
-      "Sum": "h1:EJWiPm7BNqDqjYy6U0lTSL5wNH+iNt9GjC3a4gfjNyQ=",
+      "Source": "https://github.com/chromedp/chromedp/tree/v0.23.1",
+      "Sum": "h1:CbK1Knbhe9H/m/KT3qfmuSG1c6ErR8ZjmmpHb4Fadz8=",
       "Materials": [
         {
           "Path": "LICENSE",
-          "SHA256": "a0420372ef7d3cf6d111994ee3ed30e606d5043ee9be12b270f6441b60e19bab",
-          "Text": "The MIT License (MIT)\n\nCopyright (c) 2016-2025 Kenneth Shaw\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+          "SHA256": "825f37ca7b6235d5f40cea575ce2418b375fb87f295197a00c00dcaea99d82fd",
+          "Text": "The MIT License (MIT)\n\nCopyright (c) 2016-2026 Kenneth Shaw\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
         }
       ]
     },
     {
-      "Name": "github.com/chromedp/sysutil",
-      "Version": "v1.1.0",
+      "Name": "github.com/coder/websocket",
+      "Version": "v1.8.15",
+      "License": "ISC",
+      "Source": "https://github.com/coder/websocket/tree/v1.8.15",
+      "Sum": "h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=",
+      "Materials": [
+        {
+          "Path": "LICENSE.txt",
+          "SHA256": "cc0975a5f6305145bdd7b41ce9479632fdac3870e6ac4281f28017f18c767c4e",
+          "Text": "Copyright (c) 2025 Coder\n\nPermission to use, copy, modify, and distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n"
+        }
+      ]
+    },
+    {
+      "Name": "github.com/gabriel-vasile/mimetype",
+      "Version": "v1.4.16",
       "License": "MIT",
-      "Source": "https://github.com/chromedp/sysutil",
-      "Sum": "h1:PUFNv5EcprjqXZD9nJb9b/c9ibAbxiYo4exNWZyipwM=",
+      "Source": "https://github.com/gabriel-vasile/mimetype",
+      "Sum": "h1:5izNFuvA37st1dDRAcA7TtmngBmRgiIPDmTtiEvjx1E=",
       "Materials": [
         {
           "Path": "LICENSE",
-          "SHA256": "7c3f40700432f459a90770b4108f8526a6a62380c2a2720d8cf279ea8751662a",
-          "Text": "The MIT License (MIT)\n\nCopyright (c) 2016-2017 Kenneth Shaw\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+          "SHA256": "b5a867655833aca9e27c97e28e43dcfc62be0ba0e84f24157afedf8fdaaa2fc1",
+          "Text": "MIT License\n\nCopyright (c) 2018 Gabriel Vasile\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
         }
       ]
     },
     {
       "Name": "github.com/giraffesyo/pdf",
-      "Version": "v0.7.0",
-      "License": "MIT AND BSD-3-Clause",
-      "Source": "https://github.com/giraffesyo/pdf/tree/v0.7.0",
-      "Sum": "h1:/Iydu6KpVWDbDVXxtHSSDqAVKPSq2Ohskh6qPZhClkI=",
+      "Version": "v0.10.0",
+      "License": "Apache-2.0 AND BSD-3-Clause AND LicenseRef-Adobe-Core14",
+      "Source": "https://github.com/giraffesyo/pdf/tree/v0.10.0",
+      "Sum": "h1:eODFiTmaK80PqBnoMLYA8bFbUILS2g8X3sq7c5jmrqE=",
       "Materials": [
         {
           "Path": "LICENSE",
-          "SHA256": "2330b0fb5bc584a1bc43695ca70b131912e3c76af5cd185682b22e93557d2933",
-          "Text": "MIT License\n\nCopyright (c) 2026 Michael McQuade (@giraffesyo)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+          "SHA256": "ed5ca3bcfe29121b26a95e065e4fd394f1a0bfe7a8dd3b5385052de16c0e89aa",
+          "Text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright (c) 2026 Michael McQuade (@giraffesyo)\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
         },
         {
           "Path": "internal/encoding/glyphlist.go",
@@ -109,40 +123,21 @@
           "Path": "https://raw.githubusercontent.com/adobe-type-tools/agl-aglfn/master/LICENSE.md",
           "SHA256": "58147d341e7a34aa2196862395a34d2fd95716c41d5ed26efb59ab0e12f92089",
           "Text": "Redistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\nRedistributions of source code must retain the above copyright notice,\nthis list of conditions and the following disclaimer.\n\nRedistributions in binary form must reproduce the above copyright\nnotice, this list of conditions and the following disclaimer in the\ndocumentation and/or other materials provided with the distribution.\n\nNeither the name of Adobe nor the names of its contributors may be\nused to endorse or promote products derived from this software without\nspecific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
-        }
-      ]
-    },
-    {
-      "Name": "github.com/go-json-experiment/json",
-      "Version": "v0.0.0-20260214004413-d219187c3433",
-      "License": "BSD-3-Clause",
-      "Source": "https://github.com/go-json-experiment/json",
-      "Sum": "h1:vymEbVwYFP/L05h5TKQxvkXoKxNvTpjxYKdF1Nlwuao=",
-      "Materials": [
-        {
-          "Path": "LICENSE",
-          "SHA256": "14a34c4db2d21bf9cf80d028b802cd22fed9bf597a6c2db7ce30ee6ffd04967a",
-          "Text": "Copyright (c) 2020 The Go Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n   * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n   * Neither the name of Google Inc. nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
         },
         {
-          "Path": "internal/internal.go",
-          "SHA256": "69d3378d3ecf709621f2f5b2ca516e082bae050fb20ed481471db565874dd3c1",
-          "Text": "// Copyright 2023 The Go Authors. All rights reserved."
+          "Path": "internal/cjk/data/NOTICE",
+          "SHA256": "22f5c60da7a7964af64918fb2ab251a9baabac7400edc965f2934aa0dbbce841",
+          "Text": "The *.bin tables are derived from the Unicode CMaps (Uni*-UTF32-H) of\nAdobe's cmap-resources, https://github.com/adobe-type-tools/cmap-resources,\nby ../internal/gen. They are distributed under the following license.\n\nCopyright 1990-2023 Adobe. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions\nare met:\n\nRedistributions of source code must retain the above copyright notice,\nthis list of conditions and the following disclaimer.\n\nRedistributions in binary form must reproduce the above copyright\nnotice, this list of conditions and the following disclaimer in the\ndocumentation and/or other materials provided with the distribution.\n\nNeither the name of Adobe nor the names of its contributors may be\nused to endorse or promote products derived from this software\nwithout specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
         },
         {
-          "Path": "jsontext/decode.go",
-          "SHA256": "53a343088ffbcc3608ba0fef2bad04778fb05353dd6ca314c7c10f33d48001e3",
-          "Text": "// Copyright 2020 The Go Authors. All rights reserved."
+          "Path": "internal/stdfont/NOTICE",
+          "SHA256": "439045e71e9f0abb0f78062144d4e80a956a72a392d9c6e7a0fb86eb99e52c27",
+          "Text": "widths.go is derived from Adobe's Core 14 AFM files, distributed with\nMustRead.html, whose terms they are used under.\n\nModification, noted as those terms require: of each AFM file only the\nglyphs' advance widths are kept, keyed by the text each glyph name spells\n(through the Adobe Glyph List) or, for Symbol and ZapfDingbats, by code.\nThe AFM files themselves are not distributed.\n\nThe AFM files' copyright notices, retained:\n\nCopyright (c) 1985, 1987, 1988, 1989, 1997 Adobe Systems Incorporated. All Rights Reserved.ITC Zapf Dingbats is a registered trademark of International Typeface Corporation.\nCopyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.Times is a trademark of Linotype-Hell AG and/or its subsidiaries.\nCopyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries.\nCopyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated. All rights reserved.\nCopyright (c) 1989, 1990, 1991, 1992, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.\nCopyright (c) 1989, 1990, 1991, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.\n"
         },
         {
-          "Path": "arshal_any.go",
-          "SHA256": "20c277393c660f938205ec85ccad80d1666fe2615d2da22b62af26182c6565bc",
-          "Text": "// Copyright 2022 The Go Authors. All rights reserved."
-        },
-        {
-          "Path": "fields.go",
-          "SHA256": "9335a8eed16da8beea5db7eaa0b6da806e499788da882979ae3b207b5dc5c04f",
-          "Text": "// Copyright 2021 The Go Authors. All rights reserved."
+          "Path": "internal/stdfont/MustRead.html",
+          "SHA256": "b226bfc00e1b8b8a80c7b3cfbbc322d13b4b0401f94cdeafdd93b2210ad802eb",
+          "Text": "<html>\n\n\t<head>\n\t\t<meta http-equiv=\"content-type\" content=\"text/html;charset=iso-8859-1\">\n\t\t<meta name=\"generator\" content=\"Adobe GoLive 4\">\n\t\t<title>Core 14 AFM Files - ReadMe</title>\n\t</head>\n\n\t<body bgcolor=\"white\">\n\t\t<font color=\"white\">or</font>\n\t\t<table border=\"0\" cellpadding=\"0\" cellspacing=\"2\">\n\t\t\t<tr>\n\t\t\t\t<td width=\"40\"></td>\n\t\t\t\t<td width=\"300\">This file and the 14 PostScript(R) AFM files it accompanies may be used, copied, and distributed for any purpose and without charge, with or without modification, provided that all copyright notices are retained; that the AFM files are not distributed without this file; that all modifications to this file or any of the AFM files are prominently noted in the modified file(s); and that this paragraph is not modified. Adobe Systems has no responsibility or obligation to support the use of the AFM files. <font color=\"white\">Col</font></td>\n\t\t\t</tr>\n\t\t</table>\n\t</body>\n\n</html>\n"
         }
       ]
     },
@@ -157,53 +152,6 @@
           "Path": "LICENSE",
           "SHA256": "d883dbca28769ff23dd4368a8edb7ad9f9f23a8f86adde2875c6e41a828aac62",
           "Text": "The MIT License (MIT)\n\nCopyright © 2013-2017 Yasuhiro Matsumoto, <mattn.jp@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the “Software”), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        }
-      ]
-    },
-    {
-      "Name": "github.com/gobwas/httphead",
-      "Version": "v0.1.0",
-      "License": "MIT",
-      "Source": "https://github.com/gobwas/httphead",
-      "Sum": "h1:exrUm0f4YX0L7EBwZHuCF4GDp8aJfVeBrlLQrs6NqWU=",
-      "Materials": [
-        {
-          "Path": "LICENSE",
-          "SHA256": "7d168561ad5212bf5b3023d55cba37c9594eb011ba74445d99f82055be662589",
-          "Text": "The MIT License (MIT)\n\nCopyright (c) 2017 Sergey Kamardin\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        }
-      ]
-    },
-    {
-      "Name": "github.com/gobwas/pool",
-      "Version": "v0.2.1",
-      "License": "MIT",
-      "Source": "https://github.com/gobwas/pool",
-      "Sum": "h1:xfeeEhW7pwmX8nuLVlqbzVc7udMDrwetjEv+TZIz1og=",
-      "Materials": [
-        {
-          "Path": "LICENSE",
-          "SHA256": "bcc745631c0144db2c601650c55d108172c80d601cf2346c71594a0bc32f6f1c",
-          "Text": "The MIT License (MIT)\n\nCopyright (c) 2017-2019 Sergey Kamardin <gobwas@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        }
-      ]
-    },
-    {
-      "Name": "github.com/gobwas/ws",
-      "Version": "v1.4.0",
-      "License": "MIT",
-      "Source": "https://github.com/gobwas/ws",
-      "Sum": "h1:CTaoG1tojrh4ucGPcoJFiAQUAsEWekEWvLy7GsVNqGs=",
-      "Materials": [
-        {
-          "Path": "LICENSE",
-          "SHA256": "db823214b3ef18274418accda3812faac38a1545b8bd589aeb613a849b949c7a",
-          "Text": "The MIT License (MIT)\n\nCopyright (c) 2017-2021 Sergey Kamardin <gobwas@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        },
-        {
-          "Path": "wsutil/utf8.go",
-          "SHA256": "213cc22df8a7996539e7adbbfa25ed800c6e0d132f125954c0cfa99836b0cdce",
-          "Text": "// Copyright (c) 2008-2009 Bjoern Hoehrmann <bjoern@hoehrmann.de>\n//\n// Permission is hereby granted, free of charge, to any person obtaining a copy\n// of this software and associated documentation files (the \"Software\"), to\n// deal in the Software without restriction, including without limitation the\n// rights to use, copy, modify, merge, publish, distribute, sublicense, and/or\n// sell copies of the Software, and to permit persons to whom the Software is\n// furnished to do so, subject to the following conditions:\n//\n// The above copyright notice and this permission notice shall be included in\n// all copies or substantial portions of the Software.\n//\n// THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\n// FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS\n// IN THE SOFTWARE."
         }
       ]
     },
@@ -388,45 +336,11 @@
       ]
     },
     {
-      "Name": "github.com/wailsapp/mimetype",
-      "Version": "v1.4.1",
-      "License": "MIT AND BSD-3-Clause",
-      "Source": "https://github.com/wailsapp/mimetype",
-      "Sum": "h1:pQN9ycO7uo4vsUUuPeHEYoUkLVkaRntMnHJxVwYhwHs=",
-      "Materials": [
-        {
-          "Path": "LICENSE",
-          "SHA256": "4335e2ceb33d8d7e75125192466ae8604617b0a67492b919604fe52dc56018d9",
-          "Text": "MIT License\n\nCopyright (c) 2018-2020 Gabriel Vasile\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "b423638bce71d6560cd044fa1454cf37fec4d336775d7385304e21bb5a0a6c38",
-          "Text": "// Copyright (c) 2009 The Go Authors. All rights reserved.\n//\n// Redistribution and use in source and binary forms, with or without\n// modification, are permitted provided that the following conditions are\n// met:\n//\n//    * Redistributions of source code must retain the above copyright\n// notice, this list of conditions and the following disclaimer.\n//    * Redistributions in binary form must reproduce the above\n// copyright notice, this list of conditions and the following disclaimer\n// in the documentation and/or other materials provided with the\n// distribution.\n//    * Neither the name of Google Inc. nor the names of its\n// contributors may be used to endorse or promote products derived from\n// this software without specific prior written permission.\n//\n// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n// \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\n// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\n// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\n// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "a294b9c9d35adc16a2b299f97796ef3770e59471a322d422f9c9970c38ffc436",
-          "Text": "// Copyright (c) 2009 The Go Authors. All rights reserved."
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "8df27bb43005c25e03c4bb0053e6b37002d3e7ff1ec5abc7e753d78f98b94564",
-          "Text": "//    * Redistributions of source code must retain the above copyright"
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "f575a9b8e6999f7a80f7c2ab134f248b00eedc069e3ebd555161a345540168dd",
-          "Text": "// copyright notice, this list of conditions and the following disclaimer"
-        }
-      ]
-    },
-    {
       "Name": "github.com/wailsapp/wails/v2",
-      "Version": "v2.16.0",
+      "Version": "v2.17.1",
       "License": "MIT",
       "Source": "https://github.com/wailsapp/wails/v2",
-      "Sum": "h1:hLYrSHUUq6hRXl3rWT9ZXiyFIgM94nVN9Ns6iEJzxyw=",
+      "Sum": "h1:RyswsftvVwjBcZy/ccfM2FuSeWRH/2WTTJUet4jlKUU=",
       "Materials": [
         {
           "Path": "LICENSE",
@@ -472,10 +386,10 @@
     },
     {
       "Name": "github.com/zendev-sh/goai",
-      "Version": "v0.10.6",
+      "Version": "v0.11.0",
       "License": "MIT",
-      "Source": "https://github.com/zendev-sh/goai/tree/v0.10.6",
-      "Sum": "h1:Sz/DioCZPIaiaEXTqKh7Xl/lU40VHFq9B2hPgldIqxE=",
+      "Source": "https://github.com/zendev-sh/goai/tree/v0.11.0",
+      "Sum": "h1:nM/f8CtBEyiLeZCicZA9QlTQTc9rMUV8aO5eM2dsDJc=",
       "Materials": [
         {
           "Path": "LICENSE",
@@ -486,7 +400,7 @@
     },
     {
       "Name": "Go standard library",
-      "Version": "go1.26.11",
+      "Version": "go1.27.5",
       "License": "BSD-3-Clause AND MIT AND BSD-1-Clause AND SunPro AND LicenseRef-Cephes AND LicenseRef-Rijndael",
       "Source": "https://go.dev/LICENSE",
       "Materials": [
@@ -548,24 +462,10 @@
     },
     {
       "Name": "golang.org/x/sys",
-      "Version": "v0.44.0",
+      "Version": "v0.50.0",
       "License": "BSD-3-Clause",
       "Source": "https://golang.org/x/sys",
-      "Sum": "h1:ildZl3J4uzeKP07r2F++Op7E9B29JRUy+a27EibtBTQ=",
-      "Materials": [
-        {
-          "Path": "LICENSE",
-          "SHA256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
-          "Text": "Copyright 2009 The Go Authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n   * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and/or other materials provided with the\ndistribution.\n   * Neither the name of Google LLC nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
-        }
-      ]
-    },
-    {
-      "Name": "golang.org/x/sys",
-      "Version": "v0.49.0",
-      "License": "BSD-3-Clause",
-      "Source": "https://golang.org/x/sys",
-      "Sum": "h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=",
+      "Sum": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=",
       "Materials": [
         {
           "Path": "LICENSE",
@@ -590,6 +490,19 @@
     },
     {
       "Name": "Unicode data",
+      "Version": "17.0.0",
+      "License": "Unicode-3.0",
+      "Source": "https://www.unicode.org/license.txt",
+      "Materials": [
+        {
+          "Path": "unicode-license.txt",
+          "SHA256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+          "Text": "UNICODE LICENSE V3\n\nCOPYRIGHT AND PERMISSION NOTICE\n\nCopyright © 1991-2026 Unicode, Inc.\n\nNOTICE TO USER: Carefully read the following legal agreement. BY\nDOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR\nSOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE\nTERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT\nDOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of data files and any associated documentation (the \"Data Files\") or\nsoftware and any associated documentation (the \"Software\") to deal in the\nData Files or Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, and/or sell\ncopies of the Data Files or Software, and to permit persons to whom the\nData Files or Software are furnished to do so, provided that either (a)\nthis copyright and permission notice appear with all copies of the Data\nFiles or Software, or (b) this copyright and permission notice appear in\nassociated Documentation.\n\nTHE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY\nKIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF\nTHIRD PARTY RIGHTS.\n\nIN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE\nBE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,\nOR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,\nWHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,\nARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA\nFILES OR SOFTWARE.\n\nExcept as contained in this notice, the name of a copyright holder shall\nnot be used in advertising or otherwise to promote the sale, use or other\ndealings in these Data Files or Software without prior written\nauthorization of the copyright holder.\n"
+        }
+      ]
+    },
+    {
+      "Name": "Unicode data (uniseg)",
       "Version": "15.0.0",
       "License": "Unicode-3.0",
       "Source": "https://www.unicode.org/license.txt",
@@ -603,9 +516,9 @@
     },
     {
       "Name": "Wails common file dialog",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "MIT",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/internal/go-common-file-dialog",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/internal/go-common-file-dialog",
       "Materials": [
         {
           "Path": "internal/go-common-file-dialog/LICENSE",
@@ -616,9 +529,9 @@
     },
     {
       "Name": "Wails JavaScript runtime",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "MIT",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/.",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/.",
       "Materials": [
         {
           "Path": "LICENSE",
@@ -629,9 +542,9 @@
     },
     {
       "Name": "Wails typescriptify",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "Apache-2.0",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/internal/typescriptify",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/internal/typescriptify",
       "Materials": [
         {
           "Path": "internal/typescriptify/LICENSE.txt",
@@ -642,9 +555,9 @@
     },
     {
       "Name": "Wails winc",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "MIT AND BSD-3-Clause",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/internal/frontend/desktop/windows/winc",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/internal/frontend/desktop/windows/winc",
       "Materials": [
         {
           "Path": "internal/frontend/desktop/windows/winc/LICENSE",
@@ -665,10 +578,70 @@
     }
   ],
   "Embeds": {
-    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/powershell.go.tmpl": "b7fed2656f846bad53b7dd95b8bd03e8ddc429e9e0613d4c8fe2eda193b8bc08",
-    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/xml.go.tmpl": "e0df11b785c5ca1a19f270b82121b20b59c3d80527d4566a2d30b2f8ed3c02ee",
-    "github.com/wailsapp/wails/v2/internal/frontend/runtime/ipc.js": "2f75a5e2282e82ec1c447291915b12636c39235a52df8ed87f9199beb4c060f2",
-    "github.com/wailsapp/wails/v2/internal/frontend/runtime/runtime_prod_desktop.js": "0d9c84aca0c6768a52d6fbe9be994a77f16f5a26e725d9ed8f5f305003ca658a",
-    "github.com/wailsapp/wails/v2/pkg/assetserver/defaultindex.html": "634fc500b790b9db9afe902666b16a66bb169e47863b0e29892daa4c51c28074"
+    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/powershell.go.tmpl": {
+      "SHA256": "b7fed2656f846bad53b7dd95b8bd03e8ddc429e9e0613d4c8fe2eda193b8bc08",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "git.sr.ht/~jackmordaunt/go-toast/v2/tmpl/xml.go.tmpl": {
+      "SHA256": "e0df11b785c5ca1a19f270b82121b20b59c3d80527d4566a2d30b2f8ed3c02ee",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/CNS1.bin": {
+      "SHA256": "b21e9ce5ae40f8b5f38faf0594c7d0c47242f402251289d566e24561228fbc85",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/GB1.bin": {
+      "SHA256": "2a5eb95ba5fcfe7975e381d8740f9bddec2da73bbf9155dd8c925e31bf56b674",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/Japan1.bin": {
+      "SHA256": "c63a3fe19c1fcb99ee8c7ef893659f3e0088532aafcd81e14f62330ec39093c3",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/KR.bin": {
+      "SHA256": "62c4ef2d90c86724357950a348044e85279476cc4fce3059c787a880ba882c1e",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/giraffesyo/pdf/internal/cjk/data/Korea1.bin": {
+      "SHA256": "9b08cd9f7f68a5b1060bb0ca5cfeced8df501e288348382d455e0b3f3e76fb87",
+      "Roles": [
+        "cli",
+        "gui"
+      ]
+    },
+    "github.com/wailsapp/wails/v2/internal/frontend/runtime/ipc.js": {
+      "SHA256": "2f75a5e2282e82ec1c447291915b12636c39235a52df8ed87f9199beb4c060f2",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "github.com/wailsapp/wails/v2/internal/frontend/runtime/runtime_prod_desktop.js": {
+      "SHA256": "0d9c84aca0c6768a52d6fbe9be994a77f16f5a26e725d9ed8f5f305003ca658a",
+      "Roles": [
+        "gui"
+      ]
+    },
+    "github.com/wailsapp/wails/v2/pkg/assetserver/defaultindex.html": {
+      "SHA256": "634fc500b790b9db9afe902666b16a66bb169e47863b0e29892daa4c51c28074",
+      "Roles": [
+        "gui"
+      ]
+    }
   }
 }

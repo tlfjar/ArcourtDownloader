@@ -20,4 +20,4 @@ try {
             Invoke-Native go ($arguments + './...')
         } finally { if ($Module -eq 'desktop') { Pop-Location } }
     } finally { Pop-Location }
-} finally { foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key,$saved[$key]) } }
+} finally { Restore-ProcessEnvironment $saved }

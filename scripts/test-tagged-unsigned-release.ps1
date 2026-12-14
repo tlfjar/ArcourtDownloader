@@ -52,6 +52,6 @@ try {
         Get-CandidateChecksums $assets $tag | Out-Null
     } finally { Pop-Location }
 } finally {
-    foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key, $saved[$key]) }
+    Restore-ProcessEnvironment $saved
 }
 Write-Host "PASS isolated tagged unsigned release and exact build-to-ZIP handoff: $scratch"

@@ -27,7 +27,7 @@ try {
         $flags += " -X github.com/tlfjar/ArcourtDownloader/buildinfo.Record=ARCOURT_BUILD_V1|$($identity.version)|$($identity.commit)|$($identity.release.ToString().ToLowerInvariant())|gui|END_ARCOURT_BUILD"
         $buildArgs += @('-ldflags', $flags)
         if ($Fixture) { $buildArgs += @('-tags', 'desktopfixture', '-o', 'ArcourtDownloader-fixture.exe') }
-        go run github.com/wailsapp/wails/v2/cmd/wails@v2.16.0 @buildArgs
+        go run github.com/wailsapp/wails/v2/cmd/wails@v2.17.1 @buildArgs
         if ($LASTEXITCODE -ne 0) { throw 'Desktop build failed.' }
     } finally { Pop-Location }
 } finally {

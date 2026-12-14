@@ -46,6 +46,11 @@ Mutation 'missing-sbom' { param($z) $z.GetEntry('SBOM.spdx.json').Delete() } 'Mi
 Mutation 'fixture-inclusion' { param($z) $z.CreateEntry('ArcourtDownloader-fixture.exe') | Out-Null } 'Unsafe/unexpected'
 Mutation 'traversal' { param($z) $z.CreateEntry('../outside.txt') | Out-Null } 'Unsafe/unexpected'
 Mutation 'duplicate-name' { param($z) $z.CreateEntry('LICENSE') | Out-Null } 'Unsafe/unexpected'
+Mutation 'altered-embedded-sbom' { param($z)
+    $entry = $z.GetEntry('SBOM.spdx.json')
+    $stream = $entry.Open()
+    try { $stream.WriteByte(0) } finally { $stream.Dispose() }
+} 'Internal/external SBOM mismatch'
 Mutation 'unsafe-profile' { param($z) $z.CreateEntry('settings.json') | Out-Null } 'Unsafe/unexpected'
 
 # Rehash inner and outer containers so semantic checks must detect these changes.
@@ -77,12 +82,35 @@ Write-Checksums $unpacked @($script:PayloadNames | Where-Object { $_ -ne 'FILE_S
 Reject 'sbom-rehashed' { Assert-Payload $unpacked $identity } 'SBOM does not describe'
 Write-Utf8 $sbomPath $sbomOriginal
 $badIdentity = $identity | ConvertTo-Json | ConvertFrom-Json; $badIdentity.commit = '0000000000000000000000000000000000000000'
+$previousToolchain = $env:GOTOOLCHAIN
 Push-Location $sourceRepo
 try {
+    $env:GOTOOLCHAIN = Get-ReviewedGoToolchain
     $result = & go run ./scripts/release-tool -mode inspect -binaries $unpacked -version development -commit $badIdentity.commit 2>&1
     if ($LASTEXITCODE -eq 0 -or ($result -join "`n") -notmatch 'Wrong version/commit') { throw 'Binary identity mismatch was not rejected.' }
     Write-Host 'PASS rejection: actual binary wrong commit'
-} finally { Pop-Location }
+
+    # Edit only scratch copies. Latin1 maps each byte to one character, so
+    # equal-length substitutions leave the PE layout intact.
+    $probe = Join-Path $testRoot 'modified-cli'
+    New-Item -ItemType Directory -Path $probe | Out-Null
+    Copy-Item -LiteralPath (Join-Path $unpacked 'ArcourtDownloader.exe') -Destination $probe
+    $image = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Join-Path $unpacked 'arcourt-download.exe')))
+    $compiler = Get-ReviewedGoToolchain
+    foreach ($case in @(
+        @{name='compiler';old=$compiler;new=('x' * $compiler.Length);error='Binary/toolchain mismatch'}
+        @{name='role';old='|cli|END_ARCOURT_BUILD';new='|gui|END_ARCOURT_BUILD';error='Wrong version/commit/release/role'}
+        @{name='architecture';old='GOAMD64=v1';new='GOAMD64=v3';error='Unapproved build setting: GOAMD64'}
+        @{name='TLS roots';old='x509sslcertoverrideplatform=0';new='x509sslcertoverrideplatform=1';error='Unapproved build setting: DefaultGODEBUG'}
+    )) {
+        if (-not $image.Contains($case.old) -or $case.old.Length -ne $case.new.Length) { throw "Missing PE test field: $($case.name)" }
+        $changed = $image.Replace($case.old,$case.new)
+        [IO.File]::WriteAllBytes((Join-Path $probe 'arcourt-download.exe'),[Text.Encoding]::Latin1.GetBytes($changed))
+        $result = & go run ./scripts/release-tool -mode inspect -binaries $probe -version development -commit $identity.commit 2>&1
+        if ($LASTEXITCODE -eq 0 -or ($result -join " ") -notmatch $case.error) { throw "Incorrect rejection for $($case.name): $result" }
+        Write-Host "PASS rejection: modified PE $($case.name)"
+    }
+} finally { Pop-Location; $env:GOTOOLCHAIN = $previousToolchain }
 
 # Test the official invocation using an isolated clean tagged repository.
 # No tags, policy edits or commits are made in the working repository.
@@ -121,8 +149,10 @@ $evidenceRoot = Join-Path $testRoot 'bad-evidence'
 New-Item -ItemType Directory -Path (Join-Path $evidenceRoot 'scripts/licenses') -Force | Out-Null
 $catalogPath = Join-Path $evidenceRoot 'scripts/licenses/catalog.json'
 Copy-Item -LiteralPath (Join-Path $sourceRepo 'scripts/licenses/catalog.json') -Destination $catalogPath
+$previousToolchain = $env:GOTOOLCHAIN
 Push-Location $sourceRepo
 try {
+    $env:GOTOOLCHAIN = Get-ReviewedGoToolchain
     $result = & go run ./scripts/release-tool -repo $evidenceRoot -binaries $inputs -out (Join-Path $testRoot 'bad-sbom.json') 2>&1
     if ($LASTEXITCODE -eq 0 -or ($result -join "`n") -notmatch 'THIRD_PARTY_NOTICES.txt') { throw 'Missing source notices were not rejected.' }
     Write-Host 'PASS rejection: missing source notices'
@@ -132,7 +162,7 @@ try {
     $result = & go run ./scripts/release-tool -mode notices -repo $evidenceRoot -out (Join-Path $testRoot 'bad-notices.txt') 2>&1
     if ($LASTEXITCODE -eq 0 -or ($result -join "`n") -notmatch 'Unreviewed license') { throw 'Unknown license was not rejected.' }
     Write-Host 'PASS rejection: unknown license'
-} finally { Pop-Location }
+} finally { Pop-Location; $env:GOTOOLCHAIN = $previousToolchain }
 Write-Host "Unsigned release rejection checks passed. Evidence retained at $testRoot."
 # Expected native failures above must not become the caller's process exit status.
 exit 0

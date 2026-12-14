@@ -274,7 +274,7 @@ try {
     Remove-Item Function:gh
     Remove-Item Function:Mock-Download
     Remove-Variable -Name ArcourtWorkflowTestState -Scope Global
-    foreach ($key in $savedEnv.Keys) { [Environment]::SetEnvironmentVariable($key,$savedEnv[$key]) }
+    Restore-ProcessEnvironment $savedEnv
     $script:ReleaseRepo=$repo
 }
 
@@ -288,6 +288,17 @@ $draftScript = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'stage-draft-re
 if ($artifactScript -notmatch 'Receive-GitHubActionsArtifactArchive "repos/\$env:GITHUB_REPOSITORY/actions/artifacts/\$ArtifactId/zip" \$archive' -or $artifactScript -match 'Receive-GitHubReleaseAsset|Receive-GitHubFile' -or $draftScript -notmatch 'Receive-GitHubReleaseAsset "repos/\$env:GITHUB_REPOSITORY/releases/assets/\$\(\$asset.id\)" \$file' -or $draftScript -match 'Receive-GitHubActionsArtifactArchive|Receive-GitHubFile') { throw 'Artifact and release asset download callers were mixed.' }
 foreach ($path in (Get-ChildItem -LiteralPath (Join-Path $repo '.github/workflows') -Filter '*.yml')) {
     $yaml = Get-Content -LiteralPath $path.FullName -Raw
+    if ($path.Name -in @('check.yml','release.yml')) {
+        $reviewed = (Get-ReviewedGoToolchain).Substring(2)
+        $installs = [regex]::Matches($yaml, '(?m)^\s+- uses: actions/setup-go@').Count
+        $versions = [regex]::Matches($yaml, "(?m)^\s+go-version: '([^']+)'\s*$")
+        if (-not $installs -or $versions.Count -ne $installs -or $yaml -cnotmatch "(?m)^  GOTOOLCHAIN: 'local'\s*$") {
+            throw "Missing explicit compiler selection in $($path.Name)"
+        }
+        foreach ($pin in $versions) {
+            if ($pin.Groups[1].Value -cne $reviewed) { throw "Go pin differs from catalog in $($path.Name)" }
+        }
+    }
     foreach ($match in [regex]::Matches($yaml, '(?m)^\s+(?:- )?uses:\s+(\S+)')) {
         if ($match.Groups[1].Value -notmatch '^\./\.github/workflows/[\w.-]+\.yml$|^[\w-]+/[\w./-]+@[0-9a-f]{40}$') { throw "Unpinned action in $($path.Name)" }
     }
