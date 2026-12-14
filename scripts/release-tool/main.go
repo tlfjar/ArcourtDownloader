@@ -272,7 +272,7 @@ func main() {
 		}
 		if strings.HasPrefix(c.Name, "Wails ") {
 			var m struct{ Dir string }
-			must(json.Unmarshal(command(*repo, "mod", "download", "-json", "github.com/wailsapp/wails/v2@v2.16.0"), &m))
+			must(json.Unmarshal(command(*repo, "mod", "download", "-json", "github.com/wailsapp/wails/v2@v2.17.1"), &m))
 			base = m.Dir
 		}
 		if c.Sum != "" {

@@ -2,9 +2,9 @@
   "Components": [
     {
       "Name": "atotto clipboard (Wails copy)",
-      "Version": "snapshot-in-wails-v2.16.0",
+      "Version": "snapshot-in-wails-v2.17.1",
       "License": "BSD-3-Clause",
-      "Source": "https://github.com/wailsapp/wails/blob/v2.16.0/internal/frontend/desktop/windows/win32/clipboard.go",
+      "Source": "https://github.com/wailsapp/wails/blob/v2.17.1/internal/frontend/desktop/windows/win32/clipboard.go",
       "Materials": [
         {
           "Path": "https://raw.githubusercontent.com/atotto/clipboard/v0.1.4/LICENSE",
@@ -85,6 +85,20 @@
           "Path": "LICENSE.txt",
           "SHA256": "cc0975a5f6305145bdd7b41ce9479632fdac3870e6ac4281f28017f18c767c4e",
           "Text": "Copyright (c) 2025 Coder\n\nPermission to use, copy, modify, and distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n"
+        }
+      ]
+    },
+    {
+      "Name": "github.com/gabriel-vasile/mimetype",
+      "Version": "v1.4.16",
+      "License": "MIT",
+      "Source": "https://github.com/gabriel-vasile/mimetype",
+      "Sum": "h1:5izNFuvA37st1dDRAcA7TtmngBmRgiIPDmTtiEvjx1E=",
+      "Materials": [
+        {
+          "Path": "LICENSE",
+          "SHA256": "b5a867655833aca9e27c97e28e43dcfc62be0ba0e84f24157afedf8fdaaa2fc1",
+          "Text": "MIT License\n\nCopyright (c) 2018 Gabriel Vasile\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
         }
       ]
     },
@@ -322,45 +336,11 @@
       ]
     },
     {
-      "Name": "github.com/wailsapp/mimetype",
-      "Version": "v1.4.1",
-      "License": "MIT AND BSD-3-Clause",
-      "Source": "https://github.com/wailsapp/mimetype",
-      "Sum": "h1:pQN9ycO7uo4vsUUuPeHEYoUkLVkaRntMnHJxVwYhwHs=",
-      "Materials": [
-        {
-          "Path": "LICENSE",
-          "SHA256": "4335e2ceb33d8d7e75125192466ae8604617b0a67492b919604fe52dc56018d9",
-          "Text": "MIT License\n\nCopyright (c) 2018-2020 Gabriel Vasile\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "b423638bce71d6560cd044fa1454cf37fec4d336775d7385304e21bb5a0a6c38",
-          "Text": "// Copyright (c) 2009 The Go Authors. All rights reserved.\n//\n// Redistribution and use in source and binary forms, with or without\n// modification, are permitted provided that the following conditions are\n// met:\n//\n//    * Redistributions of source code must retain the above copyright\n// notice, this list of conditions and the following disclaimer.\n//    * Redistributions in binary form must reproduce the above\n// copyright notice, this list of conditions and the following disclaimer\n// in the documentation and/or other materials provided with the\n// distribution.\n//    * Neither the name of Google Inc. nor the names of its\n// contributors may be used to endorse or promote products derived from\n// this software without specific prior written permission.\n//\n// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n// \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\n// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\n// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\n// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "a294b9c9d35adc16a2b299f97796ef3770e59471a322d422f9c9970c38ffc436",
-          "Text": "// Copyright (c) 2009 The Go Authors. All rights reserved."
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "8df27bb43005c25e03c4bb0053e6b37002d3e7ff1ec5abc7e753d78f98b94564",
-          "Text": "//    * Redistributions of source code must retain the above copyright"
-        },
-        {
-          "Path": "internal/json/json.go",
-          "SHA256": "f575a9b8e6999f7a80f7c2ab134f248b00eedc069e3ebd555161a345540168dd",
-          "Text": "// copyright notice, this list of conditions and the following disclaimer"
-        }
-      ]
-    },
-    {
       "Name": "github.com/wailsapp/wails/v2",
-      "Version": "v2.16.0",
+      "Version": "v2.17.1",
       "License": "MIT",
       "Source": "https://github.com/wailsapp/wails/v2",
-      "Sum": "h1:hLYrSHUUq6hRXl3rWT9ZXiyFIgM94nVN9Ns6iEJzxyw=",
+      "Sum": "h1:RyswsftvVwjBcZy/ccfM2FuSeWRH/2WTTJUet4jlKUU=",
       "Materials": [
         {
           "Path": "LICENSE",
@@ -536,9 +516,9 @@
     },
     {
       "Name": "Wails common file dialog",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "MIT",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/internal/go-common-file-dialog",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/internal/go-common-file-dialog",
       "Materials": [
         {
           "Path": "internal/go-common-file-dialog/LICENSE",
@@ -549,9 +529,9 @@
     },
     {
       "Name": "Wails JavaScript runtime",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "MIT",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/.",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/.",
       "Materials": [
         {
           "Path": "LICENSE",
@@ -562,9 +542,9 @@
     },
     {
       "Name": "Wails typescriptify",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "Apache-2.0",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/internal/typescriptify",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/internal/typescriptify",
       "Materials": [
         {
           "Path": "internal/typescriptify/LICENSE.txt",
@@ -575,9 +555,9 @@
     },
     {
       "Name": "Wails winc",
-      "Version": "2.16.0",
+      "Version": "2.17.1",
       "License": "MIT AND BSD-3-Clause",
-      "Source": "https://github.com/wailsapp/wails/tree/v2.16.0/internal/frontend/desktop/windows/winc",
+      "Source": "https://github.com/wailsapp/wails/tree/v2.17.1/internal/frontend/desktop/windows/winc",
       "Materials": [
         {
           "Path": "internal/frontend/desktop/windows/winc/LICENSE",

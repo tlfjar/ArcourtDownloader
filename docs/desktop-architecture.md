@@ -1,7 +1,7 @@
 # Windows desktop application
 
-Arcourt Downloader pins **Wails v2.16.0** with embedded HTML/CSS/JavaScript. Framework and CLI versions match.
-The choice follows the official [release](https://github.com/wailsapp/wails/releases/tag/v2.16.0),
+Arcourt Downloader pins **Wails v2.17.1** with embedded HTML/CSS/JavaScript. Framework and CLI versions match.
+The choice follows the official [release](https://github.com/wailsapp/wails/releases/tag/v2.17.1),
 [installation prerequisites](https://v2.wails.io/docs/gettingstarted/installation/),
 [build guide](https://v2.wails.io/docs/gettingstarted/building/), and
 [window lifecycle options](https://v2.wails.io/docs/reference/options/).
@@ -62,7 +62,7 @@ Edge or Google Chrome** separately loads court pages with chromedp. Microsoft's
 explains the distinction. Install WebView2 from
 [Microsoft](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
 The build's `error` strategy reports a missing runtime instead of downloading it.
-`go run github.com/wailsapp/wails/v2/cmd/wails@v2.16.0 doctor` checks prerequisites.
+`go run github.com/wailsapp/wails/v2/cmd/wails@v2.17.1 doctor` checks prerequisites.
 End users need neither Go nor Node.
 
 1. Open **Settings & diagnostics**. Supply a verified public HTTP(S) case page

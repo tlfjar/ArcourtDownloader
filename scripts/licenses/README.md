@@ -52,7 +52,7 @@ commit, not the placeholder `v0.0.0`. The CLI and GUI both use
   local frontend files are 0BSD, checked against source and bytes embedded in
   the GUI. A clean `dist` prevents stale files from entering `go:embed all:`.
   Generated `wailsjs` bindings/wrappers are outside `dist` and are not shipped.
-- Wails v2.16.0 embeds production JavaScript/IPC, a fallback HTML page, and
+- Wails v2.17.1 embeds production JavaScript/IPC, a fallback HTML page, and
   go-toast embeds PowerShell/XML templates. These are recorded with their exact
   hashes. Wails runtime's package.json says ISC, but the repository's explicit
   MIT license grants permission for this source; the MIT grant and Lea Anthony
@@ -63,8 +63,9 @@ commit, not the placeholder `v0.0.0`. The CLI and GUI both use
   code. Winc also retains the original BSD-3-Clause w32/gform notices and
   distinct source copyright headers. Their full licenses are retained, including
   the upstream Apache copyright appendix. go-webview2 includes its loader's
-  separate MIT notice and copied go-ole notice. Mimetype's copied Go JSON parser
-  has a BSD-3-Clause notice, included alongside its MIT license.
+  separate MIT notice and copied go-ole notice. Wails now uses
+  github.com/gabriel-vasile/mimetype v1.4.16 under MIT. The old fork and
+  its copied JSON parser are absent from the production build.
 - The default Go WebView2 loader is compiled; `native_webview2loader` is
   forbidden. `wv2runtime.error` does not retain the Microsoft bootstrapper.
   The generator intersects Go's embed inventory with bytes present in the

@@ -16,7 +16,7 @@ acknowledgement, an intentionally supplied key, and enforced finite limits.
 ## Tooling and module layout
 
 The checked-in workflow pins Go 1.27.5 and Node 24.12.0; the desktop uses Wails
-v2.16.0. Use PowerShell 5.1 or 7 on Windows 11 x64, with Go, Node and npm on PATH.
+v2.17.1. Use PowerShell 5.1 or 7 on Windows 11 x64, with Go, Node and npm on PATH.
 The module minimum is Go 1.27.3. CI and packaging use the exact reviewed
 patch above. Put that compiler first on PATH, set `$env:GOTOOLCHAIN='local'`
 and `$env:GOWORK='off'`, and check `go version` before running the suite.
