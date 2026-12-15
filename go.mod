@@ -3,8 +3,8 @@ module github.com/tlfjar/ArcourtDownloader
 go 1.27.3
 
 require (
-	github.com/chromedp/cdproto v0.160.1
-	github.com/chromedp/chromedp v0.23.1
+	github.com/chromedp/cdproto v0.161.4
+	github.com/chromedp/chromedp v0.24.8
 	github.com/giraffesyo/pdf v0.10.0
 	github.com/zendev-sh/goai v0.11.0
 	golang.org/x/sys v0.50.0
